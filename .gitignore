@@ -1,0 +1,14 @@
+# local tooling
+.claude/
+
+# private documents / screenshots (not part of the website)
+*.pdf
+/WhatsApp Image*
+
+# original full-size photos – the site uses the optimised copies in img/gallery/
+/img/WhatsApp*
+
+# OS junk
+Thumbs.db
+desktop.ini
+.DS_Store

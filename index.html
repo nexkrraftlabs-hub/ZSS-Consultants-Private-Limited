@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZSS Consultants Private Limited | Home Loan, Personal Loan, Business Loan in Lucknow</title>
+  <meta name="description" content="ZSS Consultants Private Limited, Lucknow – Home Loan (all types), Loan Against Property, Personal Loan, Business Loan and more from 250+ banks & NBFCs across India." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/light/style.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <!-- ===== Hero ===== -->
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-track">
+        <div class="slide active">
+          <span class="eyebrow anim">Home Loan – All Types</span>
+          <h1 class="anim">Apne Sapno Ka <em>Ghar</em>, Ab Aasan EMI Par</h1>
+          <p class="lead anim">Home purchase, construction, plot, renovation, balance transfer &amp; top-up – best offers from 250+ banks and housing finance companies.</p>
+          <div class="hero-btns anim">
+            <a href="home-loan.html" class="btn">Explore Home Loans <i class="ph-light ph-arrow-right"></i></a>
+            <a href="#" data-site-href="waLink" class="btn btn-wa"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
+          </div>
+        </div>
+        <div class="slide">
+          <span class="eyebrow anim">Personal Loan</span>
+          <h1 class="anim">Instant <em>Personal Loan</em> For Every Need</h1>
+          <p class="lead anim">Wedding, travel, medical or education – quick funds with flexible tenure and zero upfront fees.</p>
+          <div class="hero-btns anim">
+            <a href="personal-loan.html" class="btn">Explore Personal Loans <i class="ph-light ph-arrow-right"></i></a>
+            <a href="#" data-site-href="waLink" class="btn btn-wa"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
+          </div>
+        </div>
+        <div class="slide">
+          <span class="eyebrow anim">Business Loan</span>
+          <h1 class="anim">Grow Your <em>Business</em> With The Right Funding</h1>
+          <p class="lead anim">Business loan, MSME finance, working capital and loan against property – structured for your business.</p>
+          <div class="hero-btns anim">
+            <a href="business-loan.html" class="btn">Explore Business Loans <i class="ph-light ph-arrow-right"></i></a>
+            <a href="#" data-site-href="waLink" class="btn btn-wa"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
+          </div>
+        </div>
+        <div class="slide">
+          <span class="eyebrow anim">250+ Banks &amp; NBFCs</span>
+          <h1 class="anim">One Application, <em>250+ Lenders</em> Compared</h1>
+          <p class="lead anim">We work with all major public, private and small finance banks, HFCs and NBFCs across India.</p>
+          <div class="hero-btns anim">
+            <a href="#banks" class="btn">View Bank Partners <i class="ph-light ph-arrow-right"></i></a>
+            <a href="#" data-site-href="waLink" class="btn btn-wa"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
+          </div>
+        </div>
+        </div>
+        <div class="hero-points">
+          <span><i class="ph-light ph-check-circle"></i> Zero upfront fees</span>
+          <span><i class="ph-light ph-check-circle"></i> Doorstep service in Lucknow</span>
+          <span><i class="ph-light ph-check-circle"></i> 100% confidential</span>
+        </div>
+        <div class="hero-nav">
+          <button class="arrow" id="heroPrev" aria-label="Previous slide"><i class="ph-light ph-caret-left"></i></button>
+          <div class="dots">
+            <button class="dot active" aria-label="Go to slide 1"></button>
+            <button class="dot" aria-label="Go to slide 2"></button>
+            <button class="dot" aria-label="Go to slide 3"></button>
+            <button class="dot" aria-label="Go to slide 4"></button>
+          </div>
+          <button class="arrow" id="heroNext" aria-label="Next slide"><i class="ph-light ph-caret-right"></i></button>
+        </div>
+      </div>
+
+      <form class="hero-form" data-wa="Quick Loan Enquiry">
+        <h3>Check Your Loan Eligibility</h3>
+        <p class="form-sub">Free consultation · Response within 30 minutes</p>
+        <div class="field"><label for="hfName">Full name <span class="req">*</span></label><input id="hfName" type="text" placeholder="e.g. Rahul Verma" data-label="Name" required /></div>
+        <div class="form-row">
+          <div class="field"><label for="hfMobile">Mobile number <span class="req">*</span></label><input id="hfMobile" type="tel" placeholder="10-digit mobile" data-label="Mobile" pattern="[0-9]{10}" maxlength="10" required /></div>
+          <div class="field"><label for="hfCity">City <span class="req">*</span></label><input id="hfCity" type="text" placeholder="e.g. Lucknow" data-label="City" required /></div>
+        </div>
+        <div class="field"><label for="hfLoan">Loan type <span class="req">*</span></label><select id="hfLoan" data-label="Loan Type" required>
+              <option value="" disabled selected>Select loan type</option>
+              <option>Home Loan</option><option>Plot / Land Loan</option><option>Home Construction Loan</option><option>Balance Transfer &amp; Top-up</option>
+              <option>Loan Against Property</option><option>Personal Loan</option><option>Business Loan</option><option>MSME | SME Finance</option>
+              <option>Car Loan</option><option>Education Loan</option><option>Other</option>
+            </select></div>
+        <button type="submit" class="btn form-submit"><i class="fab fa-whatsapp"></i> Get Free Consultation</button>
+        <p class="form-note"><i class="ph-light ph-lock-simple"></i> Your details are shared only with our advisor</p>
+        <p class="form-msg"></p>
+      </form>
+    </div>
+  </section>
+
+  <div class="stats-bar">
+    <div class="container">
+      <div class="stat"><strong data-count="250">0</strong><span>Partner Banks &amp; NBFCs</span></div>
+      <div class="stat"><strong data-count="5000">0</strong><span>Happy Customers</span></div>
+      <div class="stat"><strong data-count="20">0</strong><span>Loan Products</span></div>
+      <div class="stat"><strong data-count="10">0</strong><span>Years Experience</span></div>
+    </div>
+  </div>
+
+  <!-- ===== Loan Products ===== -->
+  <section class="section" id="loans">
+    <div class="container">
+      <span class="sub-title center"> OUR LOANS </span>
+      <h2 class="title center">Every Type Of Loan, One Trusted Partner</h2>
+      <p class="section-intro">Compare offers from 250+ lenders and choose the loan that fits your need and budget.</p>
+      <div class="service-grid">
+        <div class="loan-card">
+          <div class="loan-icon"><i class="ph-light ph-house-line"></i></div>
+          <h3>Home Loan</h3>
+          <p>Buy, build, renovate or extend your home – all home loan types under one roof.</p>
+          <div class="loan-tags"><span>Up to 30 yrs</span><span>Low ROI</span></div>
+          <div class="loan-foot"><a href="apply-now.html">Apply Now</a><a href="home-loan.html">Details <i class="ph-light ph-arrow-right"></i></a></div>
+        </div>
+        <div class="loan-card">
+          <div class="loan-icon"><i class="ph-light ph-buildings"></i></div>
+          <h3>Loan Against Property</h3>
+          <p>Unlock the value of your residential or commercial property for any need.</p>
+          <div class="loan-tags"><span>Up to 70% LTV</span><span>Long tenure</span></div>
+          <div class="loan-foot"><a href="apply-now.html">Apply Now</a><a href="loan-against-property.html">Details <i class="ph-light ph-arrow-right"></i></a></div>
+        </div>
+        <div class="loan-card">
+          <div class="loan-icon"><i class="ph-light ph-wallet"></i></div>
+          <h3>Personal Loan</h3>
+          <p>Collateral-free funds for marriage, travel, medical or any personal need.</p>
+          <div class="loan-tags"><span>No collateral</span><span>Quick disbursal</span></div>
+          <div class="loan-foot"><a href="apply-now.html">Apply Now</a><a href="personal-loan.html">Details <i class="ph-light ph-arrow-right"></i></a></div>
+        </div>
+        <div class="loan-card">
+          <div class="loan-icon"><i class="ph-light ph-briefcase"></i></div>
+          <h3>Business Loan</h3>
+          <p>Working capital, expansion or new machinery – funding that grows with you.</p>
+          <div class="loan-tags"><span>Unsecured</span><span>Flexible EMI</span></div>
+          <div class="loan-foot"><a href="apply-now.html">Apply Now</a><a href="business-loan.html">Details <i class="ph-light ph-arrow-right"></i></a></div>
+        </div>
+        <div class="loan-card">
+          <div class="loan-icon"><i class="ph-light ph-factory"></i></div>
+          <h3>MSME | SME Finance</h3>
+          <p>Special finance options for micro, small &amp; medium enterprises.</p>
+          <div class="loan-tags"><span>₹50K – ₹50L</span><span>Govt. schemes</span></div>
+          <div class="loan-foot"><a href="apply-now.html">Apply Now</a><a href="msme-business-finance.html">Details <i class="ph-light ph-arrow-right"></i></a></div>
+        </div>
+        <div class="loan-card">
+          <div class="loan-icon"><i class="ph-light ph-lightning"></i></div>
+          <h3>Insta Finance</h3>
+          <p>Short-term instant funds with minimal paperwork for urgent needs.</p>
+          <div class="loan-tags"><span>Same-day*</span><span>Min. documents</span></div>
+          <div class="loan-foot"><a href="apply-now.html">Apply Now</a><a href="insta-finance.html">Details <i class="ph-light ph-arrow-right"></i></a></div>
+        </div>
+        <div class="loan-card">
+          <div class="loan-icon"><i class="ph-light ph-car-profile"></i></div>
+          <h3>Car Loan</h3>
+          <p>New or used car loans with up to 100% on-road funding*.</p>
+          <div class="loan-tags"><span>New &amp; used</span><span>Up to 7 yrs</span></div>
+          <div class="loan-foot"><a href="apply-now.html">Apply Now</a><a href="car-loan.html">Details <i class="ph-light ph-arrow-right"></i></a></div>
+        </div>
+        <div class="loan-card">
+          <div class="loan-icon"><i class="ph-light ph-graduation-cap"></i></div>
+          <h3>Education Loan</h3>
+          <p>Study in India or abroad – tuition, hostel and travel covered.</p>
+          <div class="loan-tags"><span>India &amp; abroad</span><span>Moratorium</span></div>
+          <div class="loan-foot"><a href="apply-now.html">Apply Now</a><a href="education-loan.html">Details <i class="ph-light ph-arrow-right"></i></a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Home Loan Types ===== -->
+  <section class="section services" id="home-loan-types">
+    <div class="container">
+      <span class="sub-title center"> HOME LOAN </span>
+      <h2 class="title center">All Types Of Home Loans We Provide</h2>
+      <p class="section-intro">From buying a plot to building, renovating or refinancing – we cover every stage of owning a home.</p>
+      <div class="types-grid">
+        <a href="home-loan.html#purchase" class="type-card"><i class="ph-light ph-house"></i><div><h4>Home Purchase Loan</h4><p>Buy a new or resale flat, house or villa.</p></div></a>
+        <a href="home-loan.html#construction" class="type-card"><i class="ph-light ph-hammer"></i><div><h4>Home Construction Loan</h4><p>Build your house on your own plot.</p></div></a>
+        <a href="home-loan.html#plot" class="type-card"><i class="ph-light ph-map-trifold"></i><div><h4>Plot / Land Loan</h4><p>Buy a residential plot to build later.</p></div></a>
+        <a href="home-loan.html#plot-construction" class="type-card"><i class="ph-light ph-city"></i><div><h4>Plot + Construction</h4><p>One loan for plot purchase &amp; building.</p></div></a>
+        <a href="home-loan.html#renovation" class="type-card"><i class="ph-light ph-paint-roller"></i><div><h4>Home Renovation Loan</h4><p>Repair, paint, interiors &amp; upgrades.</p></div></a>
+        <a href="home-loan.html#extension" class="type-card"><i class="ph-light ph-arrows-out"></i><div><h4>Home Extension Loan</h4><p>Add a floor, room or extra space.</p></div></a>
+        <a href="home-loan.html#balance-transfer" class="type-card"><i class="ph-light ph-arrows-left-right"></i><div><h4>Balance Transfer &amp; Top-up</h4><p>Shift to a lower rate + extra funds.</p></div></a>
+        <a href="home-loan.html#nri" class="type-card"><i class="ph-light ph-globe-hemisphere-east"></i><div><h4>NRI Home Loan</h4><p>Own a home in India while living abroad.</p></div></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Bank Partners ===== -->
+  <section class="section banks" id="banks">
+    <div class="container">
+      <div class="banks-head section-head-row">
+        <div>
+          <span class="sub-title"> OUR BANKING PARTNERS</span>
+          <h2 class="title" style="margin-bottom:6px">We Work With All Major Banks In India</h2>
+          <p style="color:var(--muted)">Public sector, private, small finance banks, housing finance companies &amp; NBFCs.</p>
+        </div>
+        <div class="big-count"><strong>250+</strong><span>Banks &amp;<br/>NBFCs</span></div>
+      </div>
+    </div>
+    <div class="marquee" data-banks="0"></div>
+    <div class="marquee reverse" data-banks="1"></div>
+    <p class="bank-note container">…and 250+ more banks, NBFCs &amp; housing finance companies. <a href="apply-now.html">Compare offers now →</a></p>
+  </section>
+
+  <!-- ===== About ===== -->
+  <section class="section about" id="about">
+    <div class="container">
+      <span class="sub-title"> ABOUT US </span>
+      <h2 class="title">About Our Company</h2>
+      <p class="about-text">
+        <strong>ZSS Consultants Private Limited</strong>, Lucknow, is a loan consulting company that helps salaried
+        and self-employed customers get <strong>Home Loans (all types), Loan Against Property, Personal Loans, Business Loans,
+        MSME finance, Car and Education Loans</strong>. We work with <strong>250+ banks and NBFCs across India</strong>, compare offers
+        on your behalf and handle the complete process – from documentation to disbursement – with total transparency and
+        zero upfront fees. <a href="about.html">Read more about us →</a>
+      </p>
+      <div class="tabs">
+        <button class="tab active" data-tab="team"><i class="ph-light ph-check-square"></i> Why Choose Us</button>
+        <button class="tab" data-tab="vision"><i class="ph-light ph-check-square"></i> Vision &amp; Mission</button>
+      </div>
+      <div class="tab-panel active" id="tab-team">
+        <div class="types-grid" style="margin-top:0">
+          <div class="type-card"><i class="ph-light ph-prohibit"></i><div><h4>Zero Upfront Fees</h4><p>Pay nothing before your loan is sanctioned.</p></div></div>
+          <div class="type-card"><i class="ph-light ph-scales"></i><div><h4>Best Offer Compared</h4><p>We compare 250+ lenders for you.</p></div></div>
+          <div class="type-card"><i class="ph-light ph-person-simple-walk"></i><div><h4>Doorstep Service</h4><p>Document pickup across Lucknow.</p></div></div>
+          <div class="type-card"><i class="ph-light ph-shield-check"></i><div><h4>100% Confidential</h4><p>Your data stays safe with us.</p></div></div>
+        </div>
+      </div>
+      <div class="tab-panel" id="tab-vision">
+        <div class="vm">
+          <div><h4><i class="ph-light ph-eye"></i> Our Vision</h4><p>To be the most trusted loan partner for every family and business in India.</p></div>
+          <div><h4><i class="ph-light ph-target"></i> Our Mission</h4><p>To deliver the right loan at the best rate – fast, honest and with complete transparency.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Life at ZSS (photos) ===== -->
+  <section class="section bg-alt" id="moments">
+    <div class="container">
+      <div class="section-head-row moments-head">
+        <div>
+          <span class="sub-title"> LIFE AT ZSS </span>
+          <h2 class="title">Our Office, Team &amp; Achievements</h2>
+          <p class="moments-intro">Visit us at Aishbagh, Lucknow – a real office, a dedicated team and years of recognition from leading lenders.</p>
+        </div>
+        <a href="gallery.html" class="btn btn-outline">View Full Gallery <i class="ph-light ph-arrow-right"></i></a>
+      </div>
+      <div class="moments-stats">
+        <div><i class="ph-light ph-storefront"></i><span><strong>Walk-in Office</strong>Moti Jheel Colony, Aishbagh</span></div>
+        <div><i class="ph-light ph-medal"></i><span><strong>Award-winning</strong>Best Performance &amp; Qualifier awards</span></div>
+        <div><i class="ph-light ph-users-three"></i><span><strong>Dedicated Team</strong>Personal advisor for every customer</span></div>
+      </div>
+      <div class="gallery-grid home-gallery"><figure class="g-photo" data-cat="office" style="aspect-ratio:1600/1200"><img src="img/gallery/01-office-team-desk.jpg" alt="Our Team at Work" width="1600" height="1200" loading="lazy" decoding="async"><figcaption>Our Team at Work</figcaption></figure><figure class="g-photo" data-cat="events" style="aspect-ratio:960/1280"><img src="img/gallery/16-office-celebration.jpg" alt="Celebrations at Office" width="960" height="1280" loading="lazy" decoding="async"><figcaption>Celebrations at Office</figcaption></figure><figure class="g-photo" data-cat="events" style="aspect-ratio:1280/960"><img src="img/gallery/07-qualifiers-meet-award.jpg" alt="Qualifiers Meet – Award" width="1280" height="960" loading="lazy" decoding="async"><figcaption>Qualifiers Meet – Award</figcaption></figure><figure class="g-photo is-video" data-cat="events" style="aspect-ratio:816/464"><video src="img/gallery/event-video.mp4" poster="img/gallery/event-video-poster.jpg" preload="none" playsinline muted></video><span class="play"><i class="fas fa-play"></i></span><figcaption>Award Ceremony – Video</figcaption></figure><figure class="g-photo" data-cat="events" style="aspect-ratio:1600/900"><img src="img/gallery/02-lic-hfl-service-office-inauguration.jpg" alt="Service Office Inauguration" width="1600" height="900" loading="lazy" decoding="async"><figcaption>Service Office Inauguration</figcaption></figure><figure class="g-photo" data-cat="events" style="aspect-ratio:1600/1200"><img src="img/gallery/18-best-performance-award.jpg" alt="Best Performance Award" width="1600" height="1200" loading="lazy" decoding="async"><figcaption>Best Performance Award</figcaption></figure><figure class="g-photo" data-cat="office" style="aspect-ratio:1600/1200"><img src="img/gallery/14-office-customer-meeting.jpg" alt="Customer Consultation" width="1600" height="1200" loading="lazy" decoding="async"><figcaption>Customer Consultation</figcaption></figure><figure class="g-photo" data-cat="events" style="aspect-ratio:1280/591"><img src="img/gallery/10-lic-hfl-felicitation.jpg" alt="LIC HFL Felicitation" width="1280" height="591" loading="lazy" decoding="async"><figcaption>LIC HFL Felicitation</figcaption></figure></div>
+    </div>
+  </section>
+
+  <!-- ===== Process ===== -->
+  <section class="section dark" id="process">
+    <div class="container">
+      <span class="sub-title center"> HOW IT WORKS </span>
+      <h2 class="title center">Get Your Loan In 4 Easy Steps</h2>
+      <div class="types-grid">
+        <div class="type-card"><i class="ph-light ph-note-pencil"></i><div><h4>1. Apply / WhatsApp</h4><p>Share basic details online or on WhatsApp.</p></div></div>
+        <div class="type-card"><i class="ph-light ph-folder-open"></i><div><h4>2. Documents</h4><p>Simple KYC, income &amp; property papers.</p></div></div>
+        <div class="type-card"><i class="ph-light ph-magnifying-glass"></i><div><h4>3. Best Offer</h4><p>We compare banks &amp; get you the best deal.</p></div></div>
+        <div class="type-card"><i class="ph-light ph-hand-coins"></i><div><h4>4. Disbursement</h4><p>Loan sanctioned &amp; credited to your account.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EMI Calculator ===== -->
+  <section class="section emi" id="emi">
+    <div class="container">
+      <span class="sub-title center"> PLAN SMART </span>
+      <h2 class="title center">EMI Calculator</h2>
+      <div class="emi-box">
+        <div class="emi-inputs">
+          <label>Loan Amount (₹) <output id="amtOut">25,00,000</output>
+            <input type="range" id="amt" min="50000" max="20000000" step="50000" value="2500000" />
+          </label>
+          <label>Interest Rate (% p.a.) <output id="rateOut">8.5</output>
+            <input type="range" id="rate" min="6" max="30" step="0.1" value="8.5" />
+          </label>
+          <label>Tenure (Months) <output id="tenOut">240</output>
+            <input type="range" id="ten" min="6" max="360" step="6" value="240" />
+          </label>
+        </div>
+        <div class="emi-result">
+          <div><span>Monthly EMI</span><strong id="emiVal">₹0</strong></div>
+          <div><span>Total Interest</span><strong id="intVal">₹0</strong></div>
+          <div><span>Total Payable</span><strong id="totVal">₹0</strong></div>
+          <a href="apply-now.html" class="btn">APPLY NOW <i class="ph-light ph-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="section services" id="faq">
+    <div class="container faq-layout">
+      <div class="faq-side">
+        <span class="sub-title"> FAQ</span>
+        <h2 class="title">Frequently Asked Questions</h2>
+        <p>Loan se judi aam sawalon ke jawab. Aur kuch poochna ho to seedha WhatsApp karein.</p>
+        <div class="faq-help">
+          <i class="fab fa-whatsapp"></i>
+          <div><h4>Still have questions?</h4><a href="#" data-site-href="waLink">Chat with us on WhatsApp →</a></div>
+        </div>
+      </div>
+      <div>
+        <div class="faq-item open"><button class="faq-q">Which types of loans do you provide?</button><div class="faq-a">We provide Home Loans of all types (purchase, construction, plot, plot + construction, renovation, extension, balance transfer &amp; top-up, NRI), Loan Against Property, Personal Loan, Business Loan, MSME/SME finance, Insta Finance, Car Loan and Education Loan.</div></div>
+        <div class="faq-item"><button class="faq-q">Which banks do you work with?</button><div class="faq-a">We work with 250+ banks, housing finance companies and NBFCs across India – including all major public sector banks, private banks and small finance banks – so you get the best possible offer.</div></div>
+        <div class="faq-item"><button class="faq-q">Do you charge any fee before loan sanction?</button><div class="faq-a">No. We never charge any upfront fee before your loan is sanctioned. Never pay anyone in the name of ZSS Consultants into a personal account.</div></div>
+        <div class="faq-item"><button class="faq-q">What documents are required for a home loan?</button><div class="faq-a">KYC (PAN, Aadhaar), income proof (salary slips / ITR for 2–3 years), 6–12 months' bank statement, and property documents (sale deed, approved map, NOC etc.). Our team will share the exact checklist for your case.</div></div>
+        <div class="faq-item"><button class="faq-q">How much home loan can I get?</button><div class="faq-a">Usually up to 75–90% of the property value, depending on your income, age, credit score, existing EMIs and the lender's policy. Use our EMI calculator or WhatsApp us for an eligibility check.</div></div>
+        <div class="faq-item"><button class="faq-q">Can I get a loan with a low CIBIL score?</button><div class="faq-a">Options may still be available through select NBFCs, sometimes at a slightly higher rate. Share your details and we will check which lenders can consider your profile.</div></div>
+        <div class="faq-item"><button class="faq-q">How long does it take to get the loan?</button><div class="faq-a">Personal and business loans can be disbursed in 48–72 hours after complete documents. Home loans and LAP usually take 7–15 working days because of legal and technical property checks.</div></div>
+        <div class="faq-item"><button class="faq-q">Can I transfer my existing home loan to a lower rate?</button><div class="faq-a">Yes. With a Balance Transfer you can shift your outstanding loan to a bank offering a lower rate, and also take a top-up loan for additional needs.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Contact ===== -->
+  <section class="section contact" id="contact">
+    <div class="container contact-grid">
+      <form class="contact-form" data-wa="Loan Enquiry">
+        <h3>Get a Free Loan Consultation</h3>
+        <p class="form-sub">Share your requirement – our loan advisor will get back to you on WhatsApp.</p>
+        <div class="form-row">
+          <div class="field"><label for="cfName">Full name <span class="req">*</span></label><input id="cfName" type="text" placeholder="e.g. Rahul Verma" data-label="Name" required /></div>
+          <div class="field"><label for="cfMobile">Mobile number <span class="req">*</span></label><input id="cfMobile" type="tel" placeholder="10-digit mobile" data-label="Mobile" pattern="[0-9]{10}" maxlength="10" required /></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="cfLoan">Loan type <span class="req">*</span></label><select id="cfLoan" data-label="Loan Type" required>
+              <option value="" disabled selected>Select loan type</option>
+              <option>Home Loan</option><option>Plot / Land Loan</option><option>Home Construction Loan</option><option>Balance Transfer &amp; Top-up</option>
+              <option>Loan Against Property</option><option>Personal Loan</option><option>Business Loan</option><option>MSME | SME Finance</option>
+              <option>Car Loan</option><option>Education Loan</option><option>Other</option>
+            </select></div>
+          <div class="field"><label for="cfAmt">Loan amount <span class="opt">(optional)</span></label><input id="cfAmt" type="text" placeholder="e.g. ₹25,00,000" data-label="Amount" /></div>
+        </div>
+        <div class="field"><label for="cfMsg">Message <span class="opt">(optional)</span></label><textarea id="cfMsg" rows="3" placeholder="Tell us briefly about your requirement" data-label="Message"></textarea></div>
+        <button type="submit" class="btn form-submit"><i class="fab fa-whatsapp"></i> Send Enquiry</button>
+        <p class="form-note"><i class="ph-light ph-lock-simple"></i> 100% secure · No spam · No upfront fees</p>
+        <p class="form-msg"></p>
+      </form>
+
+      <div class="contact-info">
+        <h2 class="title">We’re Ready For Your Loan Requirement</h2>
+        <div class="info-card">
+          <div class="icon"><i class="ph-light ph-phone-call"></i></div>
+          <div><h4>Call / WhatsApp</h4><p><a data-site-href="phoneLink" data-site="phone"></a><br/><a href="#" data-site-href="waLink">Chat on WhatsApp →</a></p></div>
+        </div>
+        <div class="info-card">
+          <div class="icon"><i class="ph-light ph-map-pin"></i></div>
+          <div><h4>Office Address</h4><p data-site="address"></p></div>
+        </div>
+        <div class="info-card">
+          <div class="icon"><i class="ph-light ph-clock"></i></div>
+          <div><h4>Working Hours</h4><p>Monday – Saturday: 10:00 AM – 7:00 PM</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <div class="map-box" data-map></div>
+    </div>
+    <div class="lightbox" id="lightbox">
+    <button class="lb-btn" id="lbClose" aria-label="Close"><i class="ph-light ph-x"></i></button>
+    <button class="lb-btn" id="lbPrev" aria-label="Previous"><i class="ph-light ph-caret-left"></i></button>
+    <figure id="lbContent"></figure>
+    <button class="lb-btn" id="lbNext" aria-label="Next"><i class="ph-light ph-caret-right"></i></button>
+  </div>
+  </section>
+
+  <div id="site-footer"></div>
+  <script src="js/layout.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

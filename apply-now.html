@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apply Now | ZSS Consultants Private Limited</title>
+  <meta name="description" content="Apply Now – ZSS Consultants Private Limited" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/light/style.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <section class="page-banner">
+    <div class="container">
+      <h1>Apply Now</h1>
+      <div class="breadcrumb"><a href="index.html">Home</a> <i class="ph-light ph-caret-right"></i> <span>Apply Now</span></div>
+    </div>
+  </section>
+
+
+  <section class="section">
+    <div class="container apply-layout">
+      <form class="form-card" style="margin:0;max-width:none" data-wa="New Loan Application">
+        <h2>Apply For a Loan</h2>
+        <p class="lead">Share a few details – your application opens directly in WhatsApp and our expert will call you back.</p>
+        <div class="form-grid">
+          <div class="field"><label for="f16">Full name <span class="req">*</span></label><input id="f16" type="text" placeholder="e.g. Rahul Verma" data-label="Full name" required /></div>
+          <div class="field"><label for="f17">Mobile number <span class="req">*</span></label><input id="f17" type="tel" placeholder="10-digit mobile" data-label="Mobile number" required pattern="[0-9]{10}" maxlength="10"/></div>
+          <div class="field"><label for="f18">Loan type <span class="req">*</span></label><select id="f18" data-label="Loan type" required><option value="" disabled selected>Select loan type</option><option>Home Loan</option><option>Plot / Land Loan</option><option>Home Construction Loan</option><option>Home Renovation / Extension</option><option>Balance Transfer &amp; Top-up</option><option>Loan Against Property</option><option>Personal Loan</option><option>Business Loan</option><option>MSME | SME Finance</option><option>Insta Finance</option><option>Car Loan</option><option>Education Loan</option><option>Project Report &amp; CMA</option><option>GST / Company Registration</option><option>Other</option></select></div>
+          <div class="field"><label for="f19">Loan amount (₹) <span class="req">*</span></label><input id="f19" type="number" placeholder="e.g. 2500000" data-label="Loan amount (₹)" required min="10000"/></div>
+          <div class="field"><label for="f20">Employment type <span class="req">*</span></label><select id="f20" data-label="Employment type" required><option value="" disabled selected>Employment type</option><option>Salaried</option><option>Self-employed / Business</option><option>Professional (Doctor, CA etc.)</option><option>Other</option></select></div>
+          <div class="field"><label for="f21">Monthly income / turnover <span class="req">*</span></label><select id="f21" data-label="Monthly income / turnover" required><option value="" disabled selected>Monthly income / turnover</option><option>Below ₹25,000 / month</option><option>₹25,000 – ₹50,000 / month</option><option>₹50,000 – ₹1 Lakh / month</option><option>Above ₹1 Lakh / month</option><option>Business turnover 1 Cr+</option></select></div>
+          <div class="full"><div class="field"><label for="f22">City <span class="req">*</span></label><input id="f22" type="text" placeholder="e.g. Lucknow" data-label="City" required /></div></div>
+        </div>
+        <label class="consent"><input type="checkbox" required /> <span>I agree to ZSS Consultants' <a href="privacy-policy.html">Privacy Policy</a> and <a href="terms-conditions.html">T&amp;C</a> and authorise ZSS to contact me on call / WhatsApp.</span></label>
+        <button type="submit" class="btn form-submit"><i class="fab fa-whatsapp"></i> Submit Application</button>
+        <p class="form-note"><i class="ph-light ph-lock-simple"></i> 100% secure · Sent via WhatsApp · No upfront fees</p>
+        <p class="form-msg"></p>
+      </form>
+      <div class="apply-side">
+        <h3>Why Apply With Us?</h3>
+        <ul class="ticks">
+          <li>250+ banks &amp; NBFCs compared</li>
+          <li>Home, Personal, Business &amp; more</li>
+          <li>Zero upfront fees before sanction</li>
+          <li>Minimum documentation</li>
+          <li>Doorstep service in Lucknow</li>
+          <li>100% data confidentiality</li>
+        </ul>
+        <a href="emi-calculator.html" class="btn btn-block" style="margin-top:20px">CHECK YOUR EMI</a>
+      </div>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+  <script src="js/layout.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

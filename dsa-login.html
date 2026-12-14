@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DSA Login | ZSS Consultants Private Limited</title>
+  <meta name="description" content="DSA Login – ZSS Consultants Private Limited" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/light/style.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <section class="page-banner">
+    <div class="container">
+      <h1>DSA Login</h1>
+      <div class="breadcrumb"><a href="index.html">Home</a> <i class="ph-light ph-caret-right"></i> <span>DSA Login</span></div>
+    </div>
+  </section>
+
+
+  <section class="section">
+    <div class="container">
+      <form class="form-card" data-wa="DSA Lead">
+        <h2>DSA Lead Submission</h2>
+        <p class="lead">Partner (DSA) – fill in the customer details. Documents can be attached in the WhatsApp chat.</p>
+        <div class="form-grid">
+          <div class="field"><label for="f7">Product <span class="req">*</span></label><select id="f7" data-label="Product" required><option value="" disabled selected>Select product</option><option>Home Loan</option><option>Plot / Land Loan</option><option>Home Construction Loan</option><option>Home Renovation / Extension</option><option>Balance Transfer &amp; Top-up</option><option>Loan Against Property</option><option>Personal Loan</option><option>Business Loan</option><option>MSME | SME Finance</option><option>Insta Finance</option><option>Car Loan</option><option>Education Loan</option><option>Project Report &amp; CMA</option><option>GST / Company Registration</option><option>Other</option></select></div>
+          <div class="field"><label for="f8">Branch <span class="req">*</span></label><select id="f8" data-label="Branch" required><option value="" disabled selected>Select branch</option><option>Lucknow (Head Office)</option></select></div>
+          <div class="field"><label for="f9">Customer name <span class="req">*</span></label><input id="f9" type="text" placeholder="Customer full name" data-label="Customer name" required /></div>
+          <div class="field"><label for="f10">Business name <span class="req">*</span></label><input id="f10" type="text" placeholder="Business or company name" data-label="Business name" required /></div>
+          <div class="field"><label for="f11">Requirement amount (₹) <span class="req">*</span></label><input id="f11" type="number" placeholder="e.g. 500000" data-label="Requirement amount (₹)" required min="10000"/></div>
+          <div class="field"><label for="f12">Mobile number <span class="req">*</span></label><input id="f12" type="tel" placeholder="10-digit mobile" data-label="Mobile number" required pattern="[0-9]{10}" maxlength="10"/></div>
+          <div class="field"><label for="f13">Alternate mobile <span class="opt">(optional)</span></label><input id="f13" type="tel" placeholder="10-digit mobile" data-label="Alternate mobile"  pattern="[0-9]{10}" maxlength="10"/></div>
+          <div class="field"><label for="f14">Business vintage (years) <span class="req">*</span></label><input id="f14" type="text" placeholder="e.g. 3" data-label="Business vintage (years)" required /></div>
+          <div class="full"><div class="field"><label for="f15">City <span class="req">*</span></label><input id="f15" type="text" placeholder="e.g. Lucknow" data-label="City" required /></div></div>
+          <p class="form-section">Customer documents</p>
+          <div class="file-field full"><label>Customer Photo*</label><label class="choose" for="fPhoto">Choose File</label><input type="file" id="fPhoto" accept="image/*,.pdf" required /><span class="file-name">No file chosen</span></div>
+          <div class="file-field full"><label>Customer PAN Card*</label><label class="choose" for="fPan">Choose File</label><input type="file" id="fPan" accept="image/*,.pdf" required /><span class="file-name">No file chosen</span></div>
+          <div class="file-field full"><label>Customer Aadhaar Card*</label><label class="choose" for="fAadhar">Choose File</label><input type="file" id="fAadhar" accept="image/*,.pdf" required /><span class="file-name">No file chosen</span></div>
+        </div>
+        <label class="consent"><input type="checkbox" required /> <span>I agree to ZSS Consultants' <a href="privacy-policy.html">Privacy Policy</a> and <a href="terms-conditions.html">T&amp;C</a>, subject to applicable laws.</span></label>
+        <button type="submit" class="btn form-submit"><i class="fab fa-whatsapp"></i> Submit Lead</button>
+        <p class="form-note"><i class="ph-light ph-lock-simple"></i> 100% secure · Sent via WhatsApp · No upfront fees</p>
+        <p class="form-msg"></p>
+      </form>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+  <script src="js/layout.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

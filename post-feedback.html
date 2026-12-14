@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Post Feedback | ZSS Consultants Private Limited</title>
+  <meta name="description" content="Post Feedback – ZSS Consultants Private Limited" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/light/style.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <section class="page-banner">
+    <div class="container">
+      <h1>Post Feedback</h1>
+      <div class="breadcrumb"><a href="index.html">Home</a> <i class="ph-light ph-caret-right"></i> <span>Post Feedback</span></div>
+    </div>
+  </section>
+
+
+  <section class="section">
+    <div class="container contact-grid">
+      <form class="contact-form" data-wa="Customer Feedback">
+        <h3>Share Your Feedback</h3>
+        <p class="form-sub">How was your experience with ZSS Consultants?</p>
+        <span class="rating-label">Overall rating</span>
+        <div class="stars" style="margin-bottom:20px"><i class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i></div>
+        <div class="field"><label for="f5">Full name <span class="req">*</span></label><input id="f5" type="text" placeholder="e.g. Rahul Verma" data-label="Full name" required /></div>
+        <div class="field"><label for="f6">Mobile number <span class="req">*</span></label><input id="f6" type="tel" placeholder="10-digit mobile" data-label="Mobile number" required pattern="[0-9]{10}" maxlength="10"/></div>
+        <div class="field"><label for="fbMsg">Your feedback <span class="req">*</span></label><textarea id="fbMsg" rows="5" placeholder="Tell us about your experience" data-label="Comment" required></textarea></div>
+        <button type="submit" class="btn form-submit"><i class="fab fa-whatsapp"></i> Submit Feedback</button>
+        <p class="form-note"><i class="ph-light ph-lock-simple"></i> 100% secure · Sent via WhatsApp · No upfront fees</p>
+        <p class="form-msg"></p>
+      </form>
+      
+      <div class="contact-info">
+        <h2 class="title">We’re Ready For Your Loan Requirement</h2>
+        <div class="info-card"><div class="icon"><i class="ph-light ph-phone-call"></i></div>
+          <div><h4>Call / WhatsApp</h4><p><a data-site-href="phoneLink" data-site="phone"></a><br/><a href="#" data-site-href="waLink">Chat on WhatsApp →</a></p></div></div>
+        <div class="info-card"><div class="icon"><i class="ph-light ph-map-pin"></i></div>
+          <div><h4>Office Address</h4><p data-site="address"></p></div></div>
+        <div class="info-card"><div class="icon"><i class="ph-light ph-envelope-simple"></i></div>
+          <div><h4>Email</h4><p><a data-site-href="email" data-site="email"></a></p></div></div>
+        <div class="info-card"><div class="icon"><i class="ph-light ph-clock"></i></div>
+          <div><h4>Working Hours</h4><p>Monday – Saturday: 10:00 AM – 7:00 PM</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+  <script src="js/layout.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
