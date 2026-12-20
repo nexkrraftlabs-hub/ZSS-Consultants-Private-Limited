@@ -1,16 +1,18 @@
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import { getAuth, connectAuthEmulator, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, GoogleAuthProvider, updatePassword, sendPasswordResetEmail, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getAuth, connectAuthEmulator, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, GoogleAuthProvider, updatePassword, createUserWithEmailAndPassword, sendPasswordResetEmail, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import { getFirestore, connectFirestoreEmulator, collection, doc, getDoc, getDocs, addDoc, setDoc, updateDoc, deleteDoc, onSnapshot, query, orderBy, limit, serverTimestamp, arrayUnion, arrayRemove } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-const fb = initializeApp({
+const CONFIG = {
   apiKey: "AIzaSyC54FS0xYAuKVr8WCUdgU_Ozz-d4wRKp18",
   authDomain: "zss-c-25b30.firebaseapp.com",
   projectId: "zss-c-25b30",
   appId: "1:18224882037:web:d30ae8e00cae7ccac6b33c"
-});
+};
+const fb = initializeApp(CONFIG);
 const auth = getAuth(fb), db = getFirestore(fb);
 const isLocal = ["localhost", "127.0.0.1"].includes(location.hostname);
-if (isLocal && new URLSearchParams(location.search).has("emu")) { // local testing only
+const emu = isLocal && new URLSearchParams(location.search).has("emu");
+if (emu) { // local testing only
   connectAuthEmulator(auth, "http://127.0.0.1:9099", { disableWarnings: true });
   connectFirestoreEmulator(db, "127.0.0.1", 8080);
 }
@@ -54,9 +56,12 @@ async function enter(user) {
   document.querySelectorAll("dialog[open]").forEach(d => d.close());
   if (!user) { leads = []; $("#leadRows").replaceChildren(); return screen("login"); }
   try {
-    if ((await getDoc(doc(db, "admins", user.uid))).exists()) { start(); screen("app"); route(); }
-    else { $("#myUid").textContent = user.uid; screen("noAccess"); }
-  } catch (e) { screen("login"); $("#loginError").textContent = explain(e); }
+    await getDoc(doc(db, "private", "cloudinary")); // only admins may read this
+    start(); screen("app"); route();
+  } catch (e) {
+    if (e.code === "permission-denied") { $("#myUid").textContent = user.uid; screen("noAccess"); }
+    else { screen("login"); $("#loginError").textContent = explain(e); }
+  }
 }
 $("#loginForm").addEventListener("submit", async e => {
   e.preventDefault();
@@ -111,9 +116,9 @@ $("#recheck").addEventListener("click", () => enter(auth.currentUser));
 $("#copyUid").addEventListener("click", () => navigator.clipboard.writeText($("#myUid").textContent).then(() => toast("Copied")));
 
 /* ---------- Pages ---------- */
-const PAGES = ["enquiries", "gallery", "details"];
+const PAGES = ["dashboard", "enquiries", "feedback", "gallery", "faqs", "details", "admins"];
 function route() {
-  const p = PAGES.includes(location.hash.slice(1)) ? location.hash.slice(1) : "enquiries";
+  const p = PAGES.includes(location.hash.slice(1)) ? location.hash.slice(1) : "dashboard";
   PAGES.forEach(x => { $("#" + x).hidden = x !== p; });
   document.querySelectorAll(".side nav a").forEach(a => {
     const on = a.hash === "#" + p;
@@ -126,7 +131,8 @@ addEventListener("hashchange", route);
 $("#viewSite").href = SITE_URL;
 
 /* ---------- Enquiries ---------- */
-let leads = [], filter = "all", max = 200, openLead = null, stopLeads;
+const FEEDBACK = "Customer Feedback";
+let everything = [], leads = [], filter = "all", max = 500, openLead = null, stopLeads;
 const when = t => t ? t.toDate().toLocaleString("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" }) : "Just now";
 const digits = m => { const d = (m || "").replace(/\D/g, "").slice(-10); return d.length === 10 ? d : ""; };
 /* "Label: value" lines; any other line continues the value above it */
@@ -141,9 +147,10 @@ const rowsOf = l => l.details.split("\n").reduce((out, line) => {
 function watchLeads() {
   stopLeads?.();
   stopLeads = onSnapshot(query(collection(db, "leads"), orderBy("createdAt", "desc"), limit(max)), s => {
-    leads = s.docs.map(d => ({ id: d.id, ...d.data() }));
-    $("#more").hidden = leads.length < max;
-    drawLeads();
+    everything = s.docs.map(d => ({ id: d.id, ...d.data() }));
+    leads = everything.filter(l => l.form !== FEEDBACK);
+    $("#more").hidden = everything.length < max;
+    drawLeads(); drawDashboard(); drawFeedback();
   }, e => toast(explain(e), true));
 }
 function drawLeads() {
@@ -179,7 +186,7 @@ function drawLeads() {
   $("#leadEmpty").textContent = leads.length ? "No enquiry matches this filter." : "No enquiries yet. They will appear here as soon as someone fills a form on the website.";
 }
 $("#search").addEventListener("input", drawLeads);
-$("#more").addEventListener("click", () => { max += 200; watchLeads(); });
+$("#more").addEventListener("click", () => { max += 500; watchLeads(); });
 
 $("#dStatus").append(...Object.entries(STATUS).map(([k, t]) => new Option(t, k)));
 function showLead(l) {
@@ -189,6 +196,7 @@ function showLead(l) {
   $("#dDetails").replaceChildren(...rowsOf(l).flatMap(([k, v]) => [el("dt", { textContent: k }), el("dd", { textContent: v })]));
   $("#dStatus").value = l.status;
   $("#dNote").value = l.note || "";
+  $("#dFollow").value = l.followUp || "";
   const m = digits(l.mobile);
   $("#dCall").hidden = $("#dWa").hidden = !m;
   $("#dCall").href = "tel:+91" + m;
@@ -197,7 +205,7 @@ function showLead(l) {
 }
 const leadRef = () => doc(db, "leads", openLead.id);
 $("#dSave").addEventListener("click", async e => {
-  const change = { status: $("#dStatus").value, note: $("#dNote").value.trim(), updatedAt: serverTimestamp() };
+  const change = { status: $("#dStatus").value, note: $("#dNote").value.trim(), followUp: $("#dFollow").value, updatedAt: serverTimestamp() };
   if (await run(e.currentTarget, () => updateDoc(leadRef(), change), "Saved")) $("#leadDialog").close();
 });
 $("#dDelete").addEventListener("click", async e => {
@@ -208,12 +216,136 @@ $("#csv").addEventListener("click", e => run(e.currentTarget, async () => {
   const all = (await getDocs(query(collection(db, "leads"), orderBy("createdAt", "desc")))).docs.map(d => d.data());
   // a leading ' stops Excel from running text typed by a visitor as a formula
   const cell = v => `"${String(v ?? "").replace(/^[=+\-@\t\r]/, "'$&").replace(/"/g, '""')}"`;
-  const lines = [["Received", "Name", "Mobile", "Loan", "Form", "Status", "Note", "All details"],
-    ...all.map(l => [when(l.createdAt), l.name, l.mobile, l.loan, l.form, STATUS[l.status], l.note, l.details])];
+  const lines = [["Received", "Name", "Mobile", "Loan", "Form", "Status", "Follow up", "Note", "All details"],
+    ...all.map(l => [when(l.createdAt), l.name, l.mobile, l.loan, l.form, STATUS[l.status], l.followUp, l.note, l.details])];
   const url = URL.createObjectURL(new Blob(["\ufeff" + lines.map(r => r.map(cell).join(",")).join("\r\n")], { type: "text/csv" }));
   el("a", { href: url, download: `zss-enquiries-${new Date().toLocaleDateString("en-CA")}.csv` }).click();
   setTimeout(() => URL.revokeObjectURL(url), 5000);
 }, "File downloaded"));
+
+document.querySelectorAll("[data-add-lead]").forEach(b => b.addEventListener("click", () => { $("#addForm").reset(); $("#addDialog").showModal(); }));
+$("#addForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const f = e.target.elements, v = n => f[n].value.trim();
+  const details = [["Name", v("name")], ["Mobile", v("mobile")], ["Loan type", v("loan")], ["City", v("city")], ["Details", v("msg")]].filter(x => x[1]).map(x => x.join(": ")).join("\n");
+  if (await run(e.target.querySelector("button"), () => addDoc(collection(db, "leads"), { form: "Added by admin", name: v("name"), mobile: v("mobile"), loan: v("loan"), details, status: "new", createdAt: serverTimestamp() }), "Enquiry added")) $("#addDialog").close();
+});
+
+/* ---------- Dashboard ---------- */
+const ymd = d => d.toLocaleDateString("en-CA");
+const nice = s => new Date(s + "T00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short" });
+const none = t => el("p", { textContent: t });
+function leadRow(l, right) {
+  const b = el("button", { type: "button" }, el("span", {}, el("b", { textContent: l.name || "No name given" }), el("small", { textContent: l.loan || l.form })), right);
+  b.addEventListener("click", () => showLead(l));
+  return b;
+}
+function drawDashboard() {
+  const now = new Date(), today = ymd(now), ms = l => l.createdAt ? l.createdAt.toMillis() : Date.now();
+  const monthStart = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
+  const open = l => l.status === "new" || l.status === "contacted";
+  const due = leads.filter(l => l.followUp && l.followUp <= today && open(l)).sort((a, b) => a.followUp.localeCompare(b.followUp));
+  $("#today").textContent = now.toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  const fig = (n, label, to, hot) => {
+    const a = el("a", { href: "#enquiries", className: hot && n ? "hot" : "" }, el("b", { textContent: n.toLocaleString("en-IN") }), label);
+    a.addEventListener("click", () => { filter = to; $("#search").value = ""; drawLeads(); });
+    return a;
+  };
+  const st = k => leads.filter(l => l.status === k).length;
+  $("#figures").replaceChildren(fig(st("new"), "New, not contacted yet", "new", true), fig(st("contacted"), "Contacted", "contacted"),
+    fig(st("approved"), "Approved", "approved"), fig(leads.filter(l => ms(l) >= monthStart).length, "Received this month", "all"));
+  $("#dueList").replaceChildren(...(due.length ? due.slice(0, 8).map(l => leadRow(l, el("span", { className: l.followUp < today ? "late" : "", textContent: l.followUp < today ? "Late, " + nice(l.followUp) : "Today" }))) :
+    [none("Nothing due. Set a follow-up date inside any enquiry.")]));
+  $("#lastList").replaceChildren(...(leads.length ? leads.slice(0, 6).map(l => leadRow(l, el("span", { className: "st " + l.status, textContent: STATUS[l.status] || l.status }))) : [none("No enquiries yet.")]));
+  const count = {};
+  leads.filter(l => ms(l) > Date.now() - 30 * 864e5).forEach(l => { const k = l.loan || "Not mentioned"; count[k] = (count[k] || 0) + 1; });
+  const top = Object.entries(count).sort((a, b) => b[1] - a[1]);
+  $("#loanList").replaceChildren(...(top.length ? top.map(([k, n]) => el("div", {}, el("span", { textContent: k }), el("b", { textContent: n }))) : [none("No enquiries in the last 30 days.")]));
+}
+
+/* ---------- Feedback ---------- */
+function drawFeedback() {
+  const list = everything.filter(l => l.form === FEEDBACK).map(l => {
+    const r = Object.fromEntries(rowsOf(l));
+    return { l, stars: parseInt(r.Rating) || 0, text: r.Comment || "" };
+  });
+  const rated = list.filter(x => x.stars);
+  $("#fbSummary").textContent = !list.length ? "Feedback from the website form comes here." :
+    `${list.length} received` + (rated.length ? `, average ${(rated.reduce((s, x) => s + x.stars, 0) / rated.length).toFixed(1)} out of 5` : "");
+  $("#fbList").replaceChildren(...(list.length ? list.map(({ l, stars, text }) => {
+    const b = el("button", { type: "button", className: "btn danger", textContent: "Delete" });
+    b.onclick = () => { if (confirm("Delete this feedback? This cannot be undone.")) run(b, () => deleteDoc(doc(db, "leads", l.id)), "Feedback deleted"); };
+    return el("article", { className: "card" },
+      el("header", {}, el("span", {}, el("b", { textContent: l.name || "No name given" }), ` ${l.mobile || ""}`), el("span", { className: "rate", textContent: stars ? `${stars} out of 5` : "No rating" })),
+      el("p", { textContent: text }), el("header", { style: "margin:12px 0 0;align-items:center" }, el("small", { textContent: when(l.createdAt) }), b));
+  }) : [el("p", { className: "card empty", textContent: "No feedback yet." })]));
+}
+
+/* ---------- FAQ ---------- */
+let siteFaqs = [], savedFaqs = null, faqDirty = false;
+function faqRow(f = { q: "", a: "" }) {
+  const row = el("div", { className: "card faq-row" });
+  const btn = (name, label, fn) => { const b = el("button", { type: "button", className: "icon-btn", onclick: fn }, icon(name)); b.setAttribute("aria-label", label); return b; };
+  row.append(
+    el("label", {}, "Question ", el("input", { value: f.q, maxLength: 200, required: true })),
+    el("label", {}, "Answer ", el("textarea", { value: f.a, rows: 3, maxLength: 1000, required: true })),
+    el("div", { className: "acts" },
+      btn("arrow-up", "Move up", () => { row.previousElementSibling?.before(row); faqDirty = true; }),
+      btn("arrow-down", "Move down", () => { row.nextElementSibling?.after(row); faqDirty = true; }),
+      btn("trash", "Delete question", () => { row.remove(); faqDirty = true; })));
+  return row;
+}
+function drawFaqs() { if (!faqDirty) $("#faqRows").replaceChildren(...(savedFaqs || siteFaqs).map(faqRow)); }
+$("#faqForm").addEventListener("input", () => { faqDirty = true; });
+$("#faqAdd").addEventListener("click", () => { const r = faqRow(); $("#faqRows").append(r); faqDirty = true; r.querySelector("input").focus(); });
+$("#faqForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const list = [...$("#faqRows").children].map(r => ({ q: r.querySelector("input").value.trim(), a: r.querySelector("textarea").value.trim() })).filter(f => f.q && f.a);
+  if (!list.length) return toast("Keep at least one question.", true);
+  run(e.target.querySelector(".save-bar button"), () => setDoc(publicDoc, { faqs: list }, { merge: true }).then(() => { faqDirty = false; }), "FAQ saved. The website is updated.");
+});
+
+/* ---------- Admins ---------- */
+function watchAdmins() {
+  return onSnapshot(collection(db, "admins"), s => {
+    const me = auth.currentUser;
+    const rows = s.docs.map(d => ({ id: d.id, ...d.data() }));
+    if (!rows.some(r => r.id === me?.uid)) rows.unshift({ id: me?.uid, name: me?.displayName || "Owner", email: me?.email });
+    $("#adminList").replaceChildren(...rows.map(r => {
+      const info = el("span", {}, el("b", { textContent: r.name || "Admin" }), el("small", { textContent: r.email || "Google account" }));
+      if (r.id === me?.uid) return el("div", {}, info, el("span", { textContent: "You" }));
+      const b = el("button", { type: "button", className: "btn danger", textContent: "Remove" });
+      b.onclick = () => { if (confirm(`Remove ${r.name || "this admin"}? They will not be able to open the panel.`)) run(b, () => deleteDoc(doc(db, "admins", r.id)), "Admin removed"); };
+      return el("div", {}, info, b);
+    }));
+  }, e => toast(explain(e), true));
+}
+const addAdmin = (uid, name, email) => setDoc(doc(db, "admins", uid), { name, email, addedAt: serverTimestamp() });
+$("#adminForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = e.target, v = f.elements;
+  if (v.pass.value !== v.pass2.value) return toast("The two passwords do not match.", true);
+  run(f.querySelector("button"), async () => {
+    // a second app instance, so the current admin stays signed in
+    const tmp = initializeApp(CONFIG, "new-admin"), tmpAuth = getAuth(tmp);
+    try {
+      if (emu) connectAuthEmulator(tmpAuth, "http://127.0.0.1:9099", { disableWarnings: true });
+      const email = v.email.value.trim();
+      const { user } = await createUserWithEmailAndPassword(tmpAuth, email, v.pass.value);
+      await addAdmin(user.uid, v.name.value.trim(), email);
+      f.reset();
+    } catch (x) {
+      if (x.code === "auth/email-already-in-use") throw new Error("this email already has an account. Ask them to open the panel, sign in, and send you the ID on their screen.");
+      if (x.code === "auth/weak-password" || x.code === "auth/password-does-not-meet-requirements") throw new Error("please choose a stronger password.");
+      throw x;
+    } finally { await signOut(tmpAuth).catch(() => {}); await deleteApp(tmp); }
+  }, "Admin created. They can sign in now.");
+});
+$("#adminIdForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = e.target, v = f.elements;
+  run(f.querySelector("button"), () => addAdmin(v.uid.value.trim(), v.name.value.trim(), "").then(() => f.reset()), "Admin added");
+});
 
 /* ---------- Gallery ---------- */
 let cloud = { cloud: "dqh2jlqza", preset: "zss_gallery" }, hidden = [], sitePhotos = [];
@@ -290,21 +422,23 @@ df.addEventListener("submit", e => {
   }
   run(df.querySelector(".primary"), () => setDoc(publicDoc, out, { merge: true }).then(() => { dirty = false; }), "Saved. The website is updated.");
 });
-addEventListener("beforeunload", e => { if (dirty) e.preventDefault(); });
+addEventListener("beforeunload", e => { if (dirty || faqDirty) e.preventDefault(); });
 
 /* ---------- Start after sign-in ---------- */
 function start() {
-  max = 200; dirty = false;
+  max = 500; dirty = false; faqDirty = false;
   watchLeads();
-  stops.push(() => stopLeads?.(), watchGallery(), onSnapshot(publicDoc, s => {
+  stops.push(() => stopLeads?.(), watchGallery(), watchAdmins(), onSnapshot(publicDoc, s => {
     const d = s.data() || {};
     hidden = d.hiddenPhotos || [];
-    drawSitePhotos();
+    savedFaqs = d.faqs || null;
+    drawSitePhotos(); drawFaqs();
     if (!dirty) fillDetails(d);
   }, e => toast(explain(e), true)));
   const cf = $("#cloudForm");
   getDoc(doc(db, "private", "cloudinary")).then(s => { if (s.exists()) cloud = s.data(); }).catch(() => {})
     .finally(() => { cf.cloud.value = cloud.cloud; cf.preset.value = cloud.preset; });
+  fetch("site-faqs.json").then(r => r.json()).then(l => { siteFaqs = l; drawFaqs(); }).catch(() => {});
   fetch("site-photos.json").then(r => r.json()).then(l => { sitePhotos = l; drawSitePhotos(); })
     .catch(() => toast("Could not load the original photos.", true));
 }

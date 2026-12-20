@@ -67,6 +67,15 @@ function applySite(d) {
     el.textContent = n.toLocaleString("en-IN");
     if (el.hasAttribute("aria-label")) el.setAttribute("aria-label", "Approximately " + el.textContent);
   });
+  const faqBox = document.querySelector("#faq .faq-item")?.parentElement;
+  if (faqBox && d.faqs?.length) faqBox.replaceChildren(...d.faqs.map((f, i) => {
+    const item = document.createElement("div"), q = document.createElement("button"), a = document.createElement("div");
+    item.className = "faq-item" + (i ? "" : " open"); q.className = "faq-q"; a.className = "faq-a";
+    q.textContent = f.q; a.textContent = f.a;
+    q.addEventListener("click", () => item.classList.toggle("open"));
+    item.append(q, a);
+    return item;
+  }));
   const hidden = new Set(d.hiddenPhotos || []);
   all(".gallery-grid .g-photo").forEach(f => {
     if (hidden.has(f.querySelector("img, video")?.getAttribute("src"))) f.remove();

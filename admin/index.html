@@ -32,10 +32,10 @@
   <main id="noAccess" class="center-screen" hidden>
     <div class="card login-card">
       <h1>No admin access</h1>
-      <p>This account is signed in but is not an admin. In the Firebase console open <b>Firestore → admins</b> and add a document with this ID:</p>
+      <p>This account is signed in but is not an admin. Send this ID to an existing admin. They can add it on the <b>Admins</b> page:</p>
       <code id="myUid"></code>
       <button class="btn wide" id="copyUid">Copy ID</button>
-      <button class="btn primary wide" id="recheck">I have added it, check again</button>
+      <button class="btn primary wide" id="recheck">I have been added, check again</button>
       <button class="link" data-signout>Sign out</button>
     </div>
   </main>
@@ -44,9 +44,13 @@
     <aside class="side">
       <p class="brand">ZSS CONSULTANTS <small>ADMIN PANEL</small></p>
       <nav>
+        <a href="#dashboard"><i class="ph-light ph-house-line"></i> Dashboard</a>
         <a href="#enquiries"><i class="ph-light ph-tray"></i> Enquiries <b class="badge" id="newBadge" hidden></b></a>
+        <a href="#feedback"><i class="ph-light ph-star"></i> Feedback</a>
         <a href="#gallery"><i class="ph-light ph-images"></i> Gallery</a>
+        <a href="#faqs"><i class="ph-light ph-question"></i> FAQ</a>
         <a href="#details"><i class="ph-light ph-storefront"></i> Website details</a>
+        <a href="#admins"><i class="ph-light ph-users"></i> Admins</a>
       </nav>
       <div class="side-foot">
         <a id="viewSite" target="_blank" rel="noopener"><i class="ph-light ph-arrow-up-right"></i> View website</a>
@@ -56,11 +60,59 @@
     </aside>
 
     <main class="main">
+      <!-- Dashboard -->
+      <section id="dashboard" hidden>
+        <header class="head"><div><h1>Dashboard</h1><p id="today"></p></div>
+          <button class="btn primary" data-add-lead><i class="ph-light ph-plus"></i> Add enquiry</button></header>
+        <div class="figures" id="figures"></div>
+        <div class="two">
+          <div class="card"><h2>Follow-ups due</h2><div id="dueList" class="mini"></div></div>
+          <div class="card"><h2>Latest enquiries</h2><div id="lastList" class="mini"></div></div>
+        </div>
+        <div class="card"><h2>What people asked for in the last 30 days</h2><div id="loanList" class="mini"></div></div>
+      </section>
+
+      <!-- Feedback -->
+      <section id="feedback" hidden>
+        <header class="head"><div><h1>Feedback</h1><p id="fbSummary"></p></div></header>
+        <div id="fbList" class="fb-list"></div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faqs" hidden>
+        <header class="head"><div><h1>FAQ</h1><p>Questions shown on the home page, in this order.</p></div>
+          <button class="btn" id="faqAdd"><i class="ph-light ph-plus"></i> Add question</button></header>
+        <form id="faqForm"><div id="faqRows"></div><div class="save-bar"><button class="btn primary">Save FAQ</button></div></form>
+      </section>
+
+      <!-- Admins -->
+      <section id="admins" hidden>
+        <header class="head"><div><h1>Admins</h1><p>Everyone listed here can see enquiries and change the website.</p></div></header>
+        <div class="card"><div id="adminList" class="mini"></div></div>
+        <form class="card grid2" id="adminForm" autocomplete="off">
+          <h2 class="full">Add an admin with email and password</h2>
+          <label>Name <input name="name" maxlength="80" required /></label>
+          <label>Email <input type="email" name="email" maxlength="120" autocomplete="off" required /></label>
+          <label>Password <input type="password" name="pass" minlength="10" autocomplete="new-password" required /><small>At least 10 characters. Share it with them privately.</small></label>
+          <label>Type it again <input type="password" name="pass2" autocomplete="new-password" required /></label>
+          <div class="full"><button class="btn primary">Create admin</button></div>
+        </form>
+        <details class="card">
+          <summary>Add someone who already signed in with Google</summary>
+          <form class="grid2" id="adminIdForm">
+            <label>Name <input name="name" maxlength="80" required /></label>
+            <label>ID shown on their screen <input name="uid" pattern="[A-Za-z0-9]{20,40}" title="The ID copied from their screen" required /></label>
+            <div class="full"><button class="btn">Add admin</button></div>
+          </form>
+        </details>
+      </section>
+
       <!-- Enquiries -->
       <section id="enquiries" hidden>
         <header class="head">
           <div><h1>Enquiries</h1><p>Every form filled on the website comes here. New ones appear on their own.</p></div>
-          <button class="btn" id="csv"><i class="ph-light ph-download-simple"></i> Download for Excel</button>
+          <div class="acts"><button class="btn" id="csv"><i class="ph-light ph-download-simple"></i> Download for Excel</button>
+          <button class="btn primary" data-add-lead><i class="ph-light ph-plus"></i> Add enquiry</button></div>
         </header>
         <div class="tools">
           <div class="tabs" id="statusTabs"></div>
@@ -145,7 +197,8 @@
     <form method="dialog" class="dlg-head"><h2 id="dName"></h2><button class="icon-btn" aria-label="Close"><i class="ph-light ph-x"></i></button></form>
     <p class="hint" id="dMeta"></p>
     <dl id="dDetails"></dl>
-    <label>Status <select id="dStatus"></select></label>
+    <div class="grid2"><label>Status <select id="dStatus"></select></label>
+    <label>Follow up on <input type="date" id="dFollow" /></label></div>
     <label>Your note <textarea id="dNote" rows="3" maxlength="2000" placeholder="e.g. Call back on Monday"></textarea></label>
     <div class="dlg-foot">
       <button class="btn danger" id="dDelete">Delete</button><span></span>
@@ -153,6 +206,19 @@
       <a class="btn" id="dWa" target="_blank" rel="noopener"><i class="ph-light ph-whatsapp-logo"></i> WhatsApp</a>
       <button class="btn primary" id="dSave">Save</button>
     </div>
+  </dialog>
+  <!-- Walk-in or phone enquiry -->
+  <dialog id="addDialog" aria-labelledby="aTitle">
+    <form method="dialog" class="dlg-head"><h2 id="aTitle">Add enquiry</h2><button class="icon-btn" aria-label="Close"><i class="ph-light ph-x"></i></button></form>
+    <form id="addForm" class="grid2">
+      <p class="hint full">For people who called or walked in.</p>
+      <label>Name <input name="name" maxlength="120" required /></label>
+      <label>Mobile number <input name="mobile" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" title="10-digit number" required /></label>
+      <label>Loan type <select name="loan"><option>Home Loan</option><option>Plot / Land Loan</option><option>Home Construction Loan</option><option>Balance Transfer &amp; Top-up</option><option>Loan Against Property</option><option>Personal Loan</option><option>Business Loan</option><option>MSME | SME Finance</option><option>Car Loan</option><option>Education Loan</option><option>Other</option></select></label>
+      <label>City <input name="city" maxlength="80" /></label>
+      <label class="full">Details <textarea name="msg" rows="3" maxlength="1500"></textarea></label>
+      <div class="full"><button class="btn primary">Save enquiry</button></div>
+    </form>
   </dialog>
   <!-- Password for email login -->
   <dialog id="passDialog" aria-labelledby="pTitle">
