@@ -125,6 +125,7 @@ function route() {
     a.classList.toggle("on", on);
     if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   });
+  drawBadge();
   scrollTo(0, 0);
 }
 addEventListener("hashchange", route);
@@ -153,10 +154,24 @@ function watchLeads() {
     drawLeads(); drawDashboard(); drawFeedback();
   }, e => toast(explain(e), true));
 }
+// The sidebar number counts enquiries not looked at yet on this device.
+let seen = new Set();
+try { seen = new Set(JSON.parse(localStorage.getItem("zssSeenLeads")) || []); } catch {}
+function markSeen(list) {
+  const add = list.filter(l => !seen.has(l.id));
+  if (!add.length) return;
+  add.forEach(l => seen.add(l.id));
+  try { localStorage.setItem("zssSeenLeads", JSON.stringify([...seen].slice(-3000))); } catch {}
+}
+function drawBadge() {
+  if (!$("#app").hidden && !$("#enquiries").hidden && !document.hidden) markSeen(leads);
+  const n = leads.filter(l => l.status === "new" && !seen.has(l.id)).length;
+  $("#newBadge").textContent = n; $("#newBadge").hidden = !n;
+}
+document.addEventListener("visibilitychange", drawBadge);
 function drawLeads() {
   const count = k => leads.filter(l => l.status === k).length;
-  const fresh = count("new");
-  $("#newBadge").textContent = fresh; $("#newBadge").hidden = !fresh;
+  drawBadge();
   $("#statusTabs").replaceChildren(...[["all", "All"], ...Object.entries(STATUS)].map(([k, t]) => {
     const b = el("button", { type: "button", textContent: `${t} (${k === "all" ? leads.length : count(k)})`, onclick: () => { filter = k; drawLeads(); } });
     b.setAttribute("aria-pressed", filter === k);
@@ -191,6 +206,7 @@ $("#more").addEventListener("click", () => { max += 500; watchLeads(); });
 $("#dStatus").append(...Object.entries(STATUS).map(([k, t]) => new Option(t, k)));
 function showLead(l) {
   openLead = l;
+  markSeen([l]); drawBadge();
   $("#dName").textContent = l.name || "No name given";
   $("#dMeta").textContent = `${l.form}, ${when(l.createdAt)}`;
   $("#dDetails").replaceChildren(...rowsOf(l).flatMap(([k, v]) => [el("dt", { textContent: k }), el("dd", { textContent: v })]));
