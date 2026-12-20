@@ -9,7 +9,7 @@ const SITE = {
   whatsapp: "919919073622",       // WhatsApp number (country code + number, no +)
   email: "zakirm06@gmail.com",
   supportEmail: "support@zssconsultants.com",
-  address: "RWW4+3H4, Unnamed Road, Moti Jheel Colony, Aishbagh, Lucknow, Uttar Pradesh 226004",
+  address: "RWW4+3H4, Moti Jheel Colony, Aishbagh, Lucknow, Uttar Pradesh 226004",
   mapQuery: "RWW4+3H4 Moti Jheel Colony Aishbagh Lucknow 226004",
   officer: "Name of Grievance Officer",
   udyam: "UDYAM-UP-50-0204683",

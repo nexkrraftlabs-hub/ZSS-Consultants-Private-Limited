@@ -89,7 +89,12 @@ const counterObs = new IntersectionObserver(entries => entries.forEach(e => {
   }, 25);
   counterObs.unobserve(el);
 }));
-$$("[data-count]").forEach(c => counterObs.observe(c));
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  $$("[data-count]").forEach(c => {
+    c.textContent = "0";
+    counterObs.observe(c);
+  });
+}
 
 /* ---------- EMI calculator (sliders – home) ---------- */
 if ($("#amt")) {
@@ -185,7 +190,16 @@ if (lb) {
   const items = $$(".gallery-grid .g-photo");
   const visible = () => items.filter(it => it.style.display !== "none");
   let cur = 0;
-  const close = () => { lb.classList.remove("open"); $("#lbContent").innerHTML = ""; document.body.style.overflow = ""; };
+  let opener;
+  lb.setAttribute("role", "dialog");
+  lb.setAttribute("aria-modal", "true");
+  lb.setAttribute("aria-label", "Photo gallery");
+  const close = () => {
+    lb.classList.remove("open");
+    $("#lbContent").replaceChildren();
+    document.body.style.overflow = "";
+    opener?.focus({ preventScroll: true });
+  };
   const open = i => {
     const list = visible();
     cur = (i + list.length) % list.length;
@@ -197,13 +211,33 @@ if (lb) {
     $("#lbContent").insertAdjacentHTML("beforeend", `<figcaption>${cap} <span>${cur + 1} / ${list.length}</span></figcaption>`);
     lb.classList.add("open"); document.body.style.overflow = "hidden";
   };
-  items.forEach(it => it.addEventListener("click", () => open(visible().indexOf(it))));
+  items.forEach(it => {
+    it.tabIndex = 0;
+    it.setAttribute("role", "button");
+    it.setAttribute("aria-label", it.querySelector("img")?.alt || it.querySelector("figcaption").textContent);
+    it.addEventListener("click", () => {
+      opener = it;
+      open(visible().indexOf(it));
+      $("#lbClose").focus();
+    });
+    it.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        it.click();
+      }
+    });
+  });
   $("#lbClose").addEventListener("click", close);
   $("#lbPrev").addEventListener("click", () => open(cur - 1));
   $("#lbNext").addEventListener("click", () => open(cur + 1));
   lb.addEventListener("click", e => { if (e.target === lb) close(); });
   document.addEventListener("keydown", e => {
     if (!lb.classList.contains("open")) return;
+    if (e.key === "Tab") {
+      const first = $("#lbClose"), last = $("#lbNext");
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
     if (e.key === "Escape") close();
     if (e.key === "ArrowLeft") open(cur - 1);
     if (e.key === "ArrowRight") open(cur + 1);
@@ -211,7 +245,7 @@ if (lb) {
   $$(".filter-btn").forEach(b => b.addEventListener("click", () => {
     $$(".filter-btn").forEach(x => x.classList.remove("active"));
     b.classList.add("active");
-    items.forEach(it => it.style.display = (b.dataset.filter === "all" || it.dataset.cat === b.dataset.filter) ? "" : "none");
+    items.forEach(it => it.style.display = (b.dataset.filter === "all" || it.dataset.cat.split(" ").includes(b.dataset.filter)) ? "" : "none");
   }));
 }
 
