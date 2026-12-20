@@ -18,3 +18,14 @@ Then open http://localhost:5500
 - `js/layout.js` – shared header, footer, sidebar and company details (phone, WhatsApp, address, Udyam, GST)
 - `js/main.js` – slider, bank logos, EMI calculator, forms (sent to WhatsApp), gallery lightbox, FAQ
 - `img/gallery/` – optimised photos and video used on the site
+- `js/cloud.js` – saves form enquiries to Firestore and loads details/photos set in the admin panel
+- `admin/` – admin panel (Firebase Auth + Firestore, photos on Cloudinary)
+- `firestore.rules`, `firebase.json` – database security rules and hosting setup
+
+## Deploy
+
+```
+firebase deploy
+```
+
+Website: https://zss-c-25b30.web.app · Admin: https://zss-c-25b30-admin.web.app

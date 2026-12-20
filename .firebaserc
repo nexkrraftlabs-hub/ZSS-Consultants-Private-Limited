@@ -1,0 +1,17 @@
+{
+  "projects": {
+    "default": "zss-c-25b30"
+  },
+  "targets": {
+    "zss-c-25b30": {
+      "hosting": {
+        "site": [
+          "zss-c-25b30"
+        ],
+        "admin": [
+          "zss-c-25b30-admin"
+        ]
+      }
+    }
+  }
+}

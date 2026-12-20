@@ -75,7 +75,7 @@ function socialList(cls) {
     ["youtube", "fab fa-youtube"], ["linkedin", "fab fa-linkedin-in"]
   ];
   if (cls === "social round") items.push(["telegram", "fab fa-telegram"]);
-  return `<ul class="${cls}">${items.map(([k, i]) => `<li><a href="${s[k]}" aria-label="${k}"><i class="${i}"></i></a></li>`).join("")}</ul>`;
+  return `<ul class="${cls}">${items.map(([k, i]) => `<li><a href="${s[k]}" data-social="${k}" aria-label="${k}"><i class="${i}"></i></a></li>`).join("")}</ul>`;
 }
 
 function renderHeader() {
@@ -92,7 +92,7 @@ function renderHeader() {
   return `
   <div class="topbar">
     <div class="container topbar-inner">
-      <p class="topbar-msg"><span class="tick-badge"><i class="fas fa-check"></i></span><span>Home, Personal &amp; Business Loans from <strong>250+ Banks &amp; NBFCs</strong></span></p>
+      <p class="topbar-msg"><span class="tick-badge"><i class="fas fa-check"></i></span><span id="topbarText">Home, Personal &amp; Business Loans from <strong>250+ Banks &amp; NBFCs</strong></span></p>
       ${socialList("social")}
     </div>
   </div>
@@ -103,7 +103,7 @@ function renderHeader() {
         <span class="logo-text"><strong>ZSS CONSULTANTS</strong><small>PRIVATE LIMITED</small></span>
       </a>
       <div class="header-cta">
-        <a href="tel:${SITE.phoneLink}" class="header-phone"><i class="ph-light ph-phone-call"></i><span><small>Call Us Anytime</small>${SITE.phone}</span></a>
+        <a data-site-href="phoneLink" class="header-phone"><i class="ph-light ph-phone-call"></i><span><small>Call Us Anytime</small><span data-site="phone"></span></span></a>
         <a href="apply-now.html" class="btn">APPLY NOW <i class="ph-light ph-arrow-up-right"></i></a>
       </div>
       <button class="menu-toggle" id="menuToggle" aria-label="Open menu"><i class="fas fa-bars"></i></button>
@@ -128,9 +128,9 @@ function renderFooter() {
         <div>
           <h3>Address</h3>
           <ul class="f-contact">
-            <li><i class="ph-light ph-phone"></i> <a href="tel:${SITE.phoneLink}">${SITE.phone}</a></li>
-            <li><i class="ph-light ph-envelope-simple"></i> <a href="mailto:${SITE.email}">${SITE.email}</a></li>
-            <li><i class="ph-light ph-map-pin"></i> REGISTERED OFFICE: ${SITE.address}</li>
+            <li><i class="ph-light ph-phone"></i> <a data-site-href="phoneLink" data-site="phone"></a></li>
+            <li><i class="ph-light ph-envelope-simple"></i> <a data-site-href="email" data-site="email"></a></li>
+            <li><i class="ph-light ph-map-pin"></i> <span>REGISTERED OFFICE: <span data-site="address"></span></span></li>
           </ul>
           <p class="reg">Udyam Reg. No.: <span class="nowrap">${SITE.udyam}</span><br/>GST No.: <span class="nowrap">${SITE.gst}</span></p>
         </div>
@@ -167,8 +167,8 @@ function renderFooter() {
     </div>
   </footer>
   <a href="apply-now.html" class="float-apply">APPLY<br/>NOW!</a>
-  <a href="tel:${SITE.phoneLink}" class="float-call" aria-label="Call now"><i class="fas fa-phone"></i></a>
-  <a href="https://wa.me/${SITE.whatsapp}" target="_blank" rel="noopener" class="float-wa" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+  <a data-site-href="phoneLink" class="float-call" aria-label="Call now"><i class="fas fa-phone"></i></a>
+  <a data-site-href="waLink" class="float-wa" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
   <div class="apply-strip" id="applyStrip">
     <a href="apply-now.html">Apply Now!</a>
     <button id="stripClose" aria-label="Hide"><i class="fas fa-minus"></i></button>
@@ -195,20 +195,20 @@ function renderSidebar() {
     <i class="ph-light ph-headset"></i>
     <h3>Have any Questions?</h3>
     <p>Call us Today!</p>
-    <a href="tel:${SITE.phoneLink}">${SITE.phone}</a>
-    <a href="mailto:${SITE.email}">${SITE.email}</a>
+    <a data-site-href="phoneLink" data-site="phone"></a>
+    <a data-site-href="email" data-site="email"></a>
   </div>`;
 }
 
 /* Fill [data-site="key"] placeholders anywhere on the page */
-function fillSiteData() {
+function fillSiteData(withMap = true) {
   document.querySelectorAll("[data-site]").forEach(el => { el.textContent = SITE[el.dataset.site]; });
   document.querySelectorAll("[data-site-href]").forEach(el => {
     const k = el.dataset.siteHref;
     if (k === "waLink") { el.href = "https://wa.me/" + SITE.whatsapp; el.target = "_blank"; el.rel = "noopener"; return; }
     el.href = k === "phoneLink" ? "tel:" + SITE.phoneLink : k === "email" ? "mailto:" + SITE.email : SITE[k];
   });
-  document.querySelectorAll("[data-map]").forEach(el => {
+  if (withMap) document.querySelectorAll("[data-map]").forEach(el => {
     el.innerHTML = `<iframe title="Office location" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
       src="https://maps.google.com/maps?q=${encodeURIComponent(SITE.mapQuery)}&z=16&output=embed"></iframe>`;
   });

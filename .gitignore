@@ -12,3 +12,7 @@
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Firebase CLI
+.firebase/
+*-debug.log

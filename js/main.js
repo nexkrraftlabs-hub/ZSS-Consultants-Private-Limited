@@ -79,10 +79,11 @@ $$(".tab").forEach(tab => tab.addEventListener("click", () => {
 /* ---------- Counters ---------- */
 const counterObs = new IntersectionObserver(entries => entries.forEach(e => {
   if (!e.isIntersecting) return;
-  const el = e.target, target = +el.dataset.count;
+  const el = e.target;
   let n = 0;
-  const step = Math.max(1, Math.ceil(target / 60));
   const t = setInterval(() => {
+    const target = +el.dataset.count; // read live: the admin panel value may arrive mid-count
+    const step = Math.max(1, Math.ceil(target / 60));
     n = Math.min(target, n + step);
     el.textContent = n.toLocaleString("en-IN");
     if (n >= target) clearInterval(t);
@@ -161,6 +162,8 @@ $$("form[data-wa]").forEach(form => {
     });
     if ($("input[type=file]", form)) lines.push("(Documents will be shared in this chat)");
     if (form.dataset.rating) lines.push("Rating: " + form.dataset.rating + "/5");
+    // keep a copy for the admin panel (never blocks WhatsApp)
+    window.ZSS?.saveLead(form.dataset.wa, lines.slice(1));
     const msg = $(".form-msg", form);
     if (msg) msg.textContent = "Thank you! Your details are ready – please press Send in WhatsApp. Our team will contact you shortly.";
     window.open(`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank");
@@ -188,7 +191,7 @@ $$(".file-field input").forEach(inp => inp.addEventListener("change", () => {
 const lb = $("#lightbox");
 if (lb) {
   const items = $$(".gallery-grid .g-photo");
-  const visible = () => items.filter(it => it.style.display !== "none");
+  const visible = () => items.filter(it => it.isConnected && it.style.display !== "none");
   let cur = 0;
   let opener;
   lb.setAttribute("role", "dialog");
@@ -205,13 +208,17 @@ if (lb) {
     cur = (i + list.length) % list.length;
     const it = list[cur], cap = it.querySelector("figcaption").textContent;
     const vid = it.querySelector("video"), img = it.querySelector("img");
-    $("#lbContent").innerHTML = vid
-      ? `<video src="${vid.getAttribute("src")}" poster="${vid.getAttribute("poster")}" controls autoplay playsinline></video>`
-      : `<img src="${img.getAttribute("src")}" alt="${img.alt}">`;
-    $("#lbContent").insertAdjacentHTML("beforeend", `<figcaption>${cap} <span>${cur + 1} / ${list.length}</span></figcaption>`);
+    const media = document.createElement(vid ? "video" : "img");
+    media.src = vid ? vid.getAttribute("src") : (img.dataset.full || img.getAttribute("src"));
+    if (vid) { media.poster = vid.getAttribute("poster"); media.controls = media.autoplay = media.playsInline = true; }
+    else media.alt = img.alt;
+    const fc = document.createElement("figcaption"), no = document.createElement("span");
+    no.textContent = `${cur + 1} / ${list.length}`;
+    fc.append(cap + " ", no);
+    $("#lbContent").replaceChildren(media, fc);
     lb.classList.add("open"); document.body.style.overflow = "hidden";
   };
-  items.forEach(it => {
+  const setup = it => {
     it.tabIndex = 0;
     it.setAttribute("role", "button");
     it.setAttribute("aria-label", it.querySelector("img")?.alt || it.querySelector("figcaption").textContent);
@@ -226,7 +233,15 @@ if (lb) {
         it.click();
       }
     });
-  });
+  };
+  items.forEach(setup);
+  // photos added from the admin panel (see cloud.js)
+  window.addGalleryPhotos = figs => {
+    figs.forEach(setup);
+    items.unshift(...figs);
+    $(".gallery-grid").prepend(...figs);
+    $(".filter-btn.active")?.click();
+  };
   $("#lbClose").addEventListener("click", close);
   $("#lbPrev").addEventListener("click", () => open(cur - 1));
   $("#lbNext").addEventListener("click", () => open(cur + 1));
@@ -258,3 +273,6 @@ $("#stripClose")?.addEventListener("click", () => {
   strip.classList.toggle("hidden");
   $("#stripClose i").className = strip.classList.contains("hidden") ? "fas fa-plus" : "fas fa-minus";
 });
+
+/* ---------- Admin panel data (Firebase) ---------- */
+import("./cloud.js").catch(() => {}); // the site works normally without it

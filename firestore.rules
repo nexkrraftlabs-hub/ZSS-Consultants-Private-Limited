@@ -1,0 +1,58 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // An admin is any signed-in user whose UID has a document in /admins.
+    // /admins can only be edited from the Firebase console.
+    function isAdmin() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    function text(v, max) { return v is string && v.size() <= max; }
+
+    match /admins/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // Website visitors can only add an enquiry. Only admins can read them.
+    match /leads/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['form', 'name', 'mobile', 'loan', 'details', 'status', 'createdAt'])
+        && request.resource.data.keys().hasAll(['form', 'details', 'status', 'createdAt'])
+        && text(request.resource.data.form, 60)
+        && text(request.resource.data.get('name', ''), 120)
+        && text(request.resource.data.get('mobile', ''), 20)
+        && text(request.resource.data.get('loan', ''), 80)
+        && text(request.resource.data.details, 4000)
+        && request.resource.data.status == 'new'
+        && request.resource.data.createdAt == request.time;
+      allow read, delete: if isAdmin();
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'note', 'updatedAt'])
+        && request.resource.data.status in ['new', 'contacted', 'approved', 'rejected']
+        && text(request.resource.data.get('note', ''), 2000);
+    }
+
+    // Public website details
+    match /site/public {
+      allow get: if true;
+      allow create, update: if isAdmin();
+    }
+
+    // Photos added from the panel (files live on Cloudinary)
+    match /gallery/{id} {
+      allow read: if true;
+      allow delete: if isAdmin();
+      allow create, update: if isAdmin()
+        && request.resource.data.url.matches('^https://res[.]cloudinary[.]com/.*')
+        && text(request.resource.data.caption, 120)
+        && request.resource.data.cat in ['office', 'team', 'events', 'promotions']
+        && request.resource.data.w is int && request.resource.data.h is int;
+    }
+
+    // Panel-only configuration (Cloudinary preset name)
+    match /private/{id} {
+      allow read, write: if isAdmin();
+    }
+  }
+}

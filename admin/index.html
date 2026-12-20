@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin Panel | ZSS Consultants</title>
+  <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/light/style.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <div id="loading" class="center-screen"><p>Loading…</p></div>
+
+  <!-- Login -->
+  <main id="login" class="center-screen" hidden>
+    <form id="loginForm" class="card login-card">
+      <p class="brand">ZSS CONSULTANTS <small>ADMIN PANEL</small></p>
+      <h1>Sign in</h1>
+      <label>Email <input type="email" name="email" autocomplete="username" required /></label>
+      <label>Password <input type="password" name="password" autocomplete="current-password" required /></label>
+      <p class="error" id="loginError" role="alert"></p>
+      <button class="btn primary wide">Sign in</button>
+      <button type="button" class="btn wide" id="google"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.700 1.200 9.200 3.600l6.900-6.900C35.900 2.400 30.500 0 24 0 14.600 0 6.500 5.400 2.600 13.200l8 6.200C12.400 13.700 17.700 9.500 24 9.500z"/><path fill="#4285F4" d="M47 24.500c0-1.600-.2-3.100-.4-4.500H24v9h12.900c-.6 3-2.200 5.500-4.800 7.200l7.700 6C44.400 38 47 31.800 47 24.500z"/><path fill="#FBBC05" d="M10.500 28.600A14.500 14.500 0 0 1 9.800 24c0-1.600.3-3.100.8-4.600l-8-6.200A24 24 0 0 0 0 24c0 3.900.9 7.500 2.600 10.800l7.900-6.200z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.700-6c-2.200 1.500-4.900 2.300-8.200 2.300-6.300 0-11.600-4.200-13.500-9.900l-7.900 6.200C6.500 42.600 14.600 48 24 48z"/></svg> Sign in with Google</button>
+      <button type="button" class="link" id="forgot">Forgot password?</button>
+    </form>
+  </main>
+
+  <!-- Signed in, but not an admin yet -->
+  <main id="noAccess" class="center-screen" hidden>
+    <div class="card login-card">
+      <h1>No admin access</h1>
+      <p>This account is signed in but is not an admin. In the Firebase console open <b>Firestore → admins</b> and add a document with this ID:</p>
+      <code id="myUid"></code>
+      <button class="btn wide" id="copyUid">Copy ID</button>
+      <button class="btn primary wide" id="recheck">I have added it, check again</button>
+      <button class="link" data-signout>Sign out</button>
+    </div>
+  </main>
+
+  <div id="app" hidden>
+    <aside class="side">
+      <p class="brand">ZSS CONSULTANTS <small>ADMIN PANEL</small></p>
+      <nav>
+        <a href="#enquiries"><i class="ph-light ph-tray"></i> Enquiries <b class="badge" id="newBadge" hidden></b></a>
+        <a href="#gallery"><i class="ph-light ph-images"></i> Gallery</a>
+        <a href="#details"><i class="ph-light ph-storefront"></i> Website details</a>
+      </nav>
+      <div class="side-foot">
+        <a id="viewSite" target="_blank" rel="noopener"><i class="ph-light ph-arrow-up-right"></i> View website</a>
+        <button id="openPass"><i class="ph-light ph-key"></i> Set password</button>
+        <button data-signout><i class="ph-light ph-sign-out"></i> Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <!-- Enquiries -->
+      <section id="enquiries" hidden>
+        <header class="head">
+          <div><h1>Enquiries</h1><p>Every form filled on the website comes here. New ones appear on their own.</p></div>
+          <button class="btn" id="csv"><i class="ph-light ph-download-simple"></i> Download for Excel</button>
+        </header>
+        <div class="tools">
+          <div class="tabs" id="statusTabs"></div>
+          <input type="search" id="search" placeholder="Search name, mobile, city, loan" aria-label="Search enquiries" />
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Received</th><th>Customer</th><th>Requirement</th><th>Status</th><th><span class="sr">Contact</span></th></tr></thead>
+            <tbody id="leadRows"></tbody>
+          </table>
+          <p class="empty" id="leadEmpty" hidden></p>
+        </div>
+        <button class="btn" id="more" hidden>Load older enquiries</button>
+      </section>
+
+      <!-- Gallery -->
+      <section id="gallery" hidden>
+        <header class="head">
+          <div><h1>Gallery</h1><p>New photos show first on the Photo Gallery page.</p></div>
+        </header>
+        <form class="card upload" id="uploadForm">
+          <label>Photos <input type="file" name="photos" accept="image/jpeg,image/png,image/webp" multiple required /></label>
+          <label>Category
+            <select name="cat"><option value="office">Office</option><option value="team">Our Team</option><option value="events">Events &amp; Awards</option><option value="promotions">Offers</option></select>
+          </label>
+          <label>Caption <input name="caption" maxlength="120" placeholder="e.g. Diwali celebration" required /></label>
+          <button class="btn primary"><i class="ph-light ph-upload-simple"></i> Upload</button>
+          <p class="hint" id="uploadState" role="status"></p>
+        </form>
+        <h2>Added from this panel</h2>
+        <div class="photos" id="myPhotos"></div>
+        <h2>Original website photos</h2>
+        <p class="hint">Hidden photos are removed from the gallery, home, about and team pages. You can show them again any time.</p>
+        <div class="photos" id="sitePhotos"></div>
+        <details class="card setup">
+          <summary>Photo upload setup (Cloudinary)</summary>
+          <form id="cloudForm">
+            <label>Cloud name <input name="cloud" required /></label>
+            <label>Unsigned upload preset <input name="preset" required /></label>
+            <button class="btn">Save setup</button>
+          </form>
+          <p class="hint">Never enter the Cloudinary API Secret here. It is not needed.</p>
+        </details>
+      </section>
+
+      <!-- Website details -->
+      <section id="details" hidden>
+        <header class="head"><div><h1>Website details</h1><p>Saved changes show on the website at the next page load.</p></div></header>
+        <form id="detailsForm">
+          <fieldset class="card"><legend>Contact</legend>
+            <label>Phone number <input name="phone" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" title="10-digit number" required /></label>
+            <label>WhatsApp number <input name="whatsapp" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" title="10-digit number" required /><small>All website forms go to this number.</small></label>
+            <label>Email <input type="email" name="email" required /></label>
+            <label class="full">Office address <textarea name="address" rows="2" maxlength="300" required></textarea></label>
+            <label class="full">Google Maps search <input name="mapQuery" maxlength="200" required /><small>What the map on the website searches for.</small></label>
+          </fieldset>
+          <fieldset class="card"><legend>Offer line</legend>
+            <label class="full">Text in the dark bar at the top of every page <input name="offer" maxlength="110" placeholder="Home, Personal &amp; Business Loans from 250+ Banks &amp; NBFCs" /><small>Leave empty to use the standard line.</small></label>
+          </fieldset>
+          <fieldset class="card"><legend>Numbers on the home page</legend>
+            <label>Partner banks &amp; NBFCs <input type="number" name="stats.banks" min="1" max="99999999" required /></label>
+            <label>Customers served <input type="number" name="stats.customers" min="1" max="99999999" required /></label>
+            <label>Loan products <input type="number" name="stats.products" min="1" max="99999999" required /></label>
+            <label>Years of experience <input type="number" name="stats.years" min="1" max="99999999" required /></label>
+          </fieldset>
+          <fieldset class="card"><legend>Social media links</legend>
+            <label>Facebook <input type="url" name="social.facebook" pattern="https://.*" placeholder="https://" /></label>
+            <label>Instagram <input type="url" name="social.instagram" pattern="https://.*" placeholder="https://" /></label>
+            <label>YouTube <input type="url" name="social.youtube" pattern="https://.*" placeholder="https://" /></label>
+            <label>LinkedIn <input type="url" name="social.linkedin" pattern="https://.*" placeholder="https://" /></label>
+            <label>Twitter / X <input type="url" name="social.twitter" pattern="https://.*" placeholder="https://" /></label>
+            <label>Telegram <input type="url" name="social.telegram" pattern="https://.*" placeholder="https://" /></label>
+          </fieldset>
+          <div class="save-bar"><button class="btn primary">Save changes</button></div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- One enquiry -->
+  <dialog id="leadDialog" aria-labelledby="dName">
+    <form method="dialog" class="dlg-head"><h2 id="dName"></h2><button class="icon-btn" aria-label="Close"><i class="ph-light ph-x"></i></button></form>
+    <p class="hint" id="dMeta"></p>
+    <dl id="dDetails"></dl>
+    <label>Status <select id="dStatus"></select></label>
+    <label>Your note <textarea id="dNote" rows="3" maxlength="2000" placeholder="e.g. Call back on Monday"></textarea></label>
+    <div class="dlg-foot">
+      <button class="btn danger" id="dDelete">Delete</button><span></span>
+      <a class="btn" id="dCall"><i class="ph-light ph-phone"></i> Call</a>
+      <a class="btn" id="dWa" target="_blank" rel="noopener"><i class="ph-light ph-whatsapp-logo"></i> WhatsApp</a>
+      <button class="btn primary" id="dSave">Save</button>
+    </div>
+  </dialog>
+  <!-- Password for email login -->
+  <dialog id="passDialog" aria-labelledby="pTitle">
+    <form method="dialog" class="dlg-head"><h2 id="pTitle">Set password</h2><button class="icon-btn" aria-label="Close"><i class="ph-light ph-x"></i></button></form>
+    <form id="passForm">
+      <p class="hint">Use it to sign in with <b id="pEmail"></b>. Google sign-in keeps working.</p>
+      <label>New password <input type="password" name="p1" minlength="10" autocomplete="new-password" required /><small>At least 10 characters.</small></label>
+      <label>Type it again <input type="password" name="p2" autocomplete="new-password" required /></label>
+      <p class="error" id="passError" role="alert"></p>
+      <button class="btn primary">Save password</button>
+    </form>
+  </dialog>
+  <div id="toast" role="status"></div>
+  <script type="module" src="admin.js"></script>
+</body>
+</html>

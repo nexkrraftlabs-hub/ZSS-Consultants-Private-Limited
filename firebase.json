@@ -1,0 +1,38 @@
+{
+  "firestore": { "database": "(default)", "location": "asia-south1", "rules": "firestore.rules" },
+  "hosting": [
+    {
+      "target": "site",
+      "public": ".",
+      "ignore": [
+        "**/.*", "**/.*/**", "**/node_modules/**", "**/*.pdf", "**/*.md", "**/*.log", "**/*.rules",
+        "**/WhatsApp*", "firebase.json", "admin/**"
+      ],
+      "headers": [
+        { "source": "**/*.@(js|css|html)", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+      ]
+    },
+    {
+      "target": "admin",
+      "public": "admin",
+      "ignore": ["**/.*", "**/.*/**"],
+      "headers": [
+        {
+          "source": "**",
+          "headers": [
+            { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
+            { "key": "X-Frame-Options", "value": "DENY" },
+            { "key": "X-Content-Type-Options", "value": "nosniff" },
+            { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+            { "key": "Cache-Control", "value": "no-cache" }
+          ]
+        }
+      ]
+    }
+  ],
+  "emulators": {
+    "auth": { "port": 9099 },
+    "firestore": { "port": 8080 },
+    "ui": { "enabled": false }
+  }
+}
