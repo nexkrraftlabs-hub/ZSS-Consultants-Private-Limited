@@ -362,6 +362,8 @@ a.type-card:hover { border-color: var(--primary-100); box-shadow: var(--shadow);
 .side-dark h3 { border: none; padding: 0; margin-bottom: 2px; }
 .side-dark p { font-size: 14px; color: var(--muted); }
 .side-dark a { display: block; color: var(--ink); font-family: var(--font-head); font-weight: 700; margin-top: 6px; }
+.side-dark p[data-site] { margin-top: 12px; }
+.side-dark p[data-site] + a { margin-top: 0; }
 .side-dark a:hover { color: var(--primary); }
 
 /* Board / team */
