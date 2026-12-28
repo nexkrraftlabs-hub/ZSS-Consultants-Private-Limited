@@ -9,8 +9,8 @@ const SITE = {
   whatsapp: "919919073622",       // WhatsApp number (country code + number, no +)
   phone2: "+91 91199 19420",      // second number
   phone2Link: "tel:+919119919420",
-  phone2Name: "Mohd Jakir",
-  email: "zakirm06@gmail.com",
+  phone2Name: "Mohd Zakir",
+  email: "mohdzakir@zssconsultants.com",
   supportEmail: "support@zssconsultants.com",
   address: "RWW4+3H4, Moti Jheel Colony, Aishbagh, Lucknow, Uttar Pradesh 226004",
   mapQuery: "RWW4+3H4 Moti Jheel Colony Aishbagh Lucknow 226004",
