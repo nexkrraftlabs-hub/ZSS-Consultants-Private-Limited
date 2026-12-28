@@ -6,10 +6,11 @@ const SITE = {
   name: "ZSS Consultants Private Limited",
   phone: "+91 99190 73622",       // display phone
   phoneLink: "+919919073622",     // tel: link (country code + number)
+  phoneName: "Mohd Zakir",
   whatsapp: "919919073622",       // WhatsApp number (country code + number, no +)
   phone2: "+91 91199 19420",      // second number
   phone2Link: "tel:+919119919420",
-  phone2Name: "Mohd Zakir",
+  phone2Name: "Muhammad Suleiman",
   email: "mohdzakir@zssconsultants.com",
   supportEmail: "support@zssconsultants.com",
   address: "RWW4+3H4, Moti Jheel Colony, Aishbagh, Lucknow, Uttar Pradesh 226004",
@@ -131,7 +132,7 @@ function renderFooter() {
         <div>
           <h3>Address</h3>
           <ul class="f-contact">
-            <li><i class="ph-light ph-phone"></i> <a data-site-href="phoneLink" data-site="phone"></a></li>
+            <li><i class="ph-light ph-phone"></i> <span><span data-site="phoneName"></span>: <a class="nowrap" data-site-href="phoneLink" data-site="phone"></a></span></li>
             <li><i class="ph-light ph-phone"></i> <span><span data-site="phone2Name"></span>: <a class="nowrap" data-site-href="phone2Link" data-site="phone2"></a></span></li>
             <li><i class="ph-light ph-envelope-simple"></i> <a data-site-href="email" data-site="email"></a></li>
             <li><i class="ph-light ph-map-pin"></i> <span>REGISTERED OFFICE: <span data-site="address"></span></span></li>
@@ -199,6 +200,7 @@ function renderSidebar() {
     <i class="ph-light ph-headset"></i>
     <h3>Have any Questions?</h3>
     <p>Call us Today!</p>
+    <p data-site="phoneName"></p>
     <a data-site-href="phoneLink" data-site="phone"></a>
     <p data-site="phone2Name"></p>
     <a data-site-href="phone2Link" data-site="phone2"></a>
