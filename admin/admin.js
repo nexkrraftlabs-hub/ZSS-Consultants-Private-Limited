@@ -20,7 +20,7 @@ const SITE_URL = isLocal ? new URL("../", location.href).href : "https://zss-c-2
 
 // What the website shows until something is saved here (same values as js/layout.js)
 const DEFAULTS = {
-  phone: "9919073622", whatsapp: "9919073622", email: "mohdzakir@zssconsultants.com",
+  phone: "9919073622", whatsapp: "9119919420", email: "mohdzakir@zssconsultants.com",
   address: "RWW4+3H4, Moti Jheel Colony, Aishbagh, Lucknow, Uttar Pradesh 226004",
   mapQuery: "RWW4+3H4 Moti Jheel Colony Aishbagh Lucknow 226004", offer: "",
   stats: { banks: 250, customers: 30000, products: 20, years: 15 }, social: {}

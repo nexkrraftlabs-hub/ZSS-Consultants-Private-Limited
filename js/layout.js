@@ -7,11 +7,13 @@ const SITE = {
   phone: "+91 99190 73622",       // display phone
   phoneLink: "+919919073622",     // tel: link (country code + number)
   phoneName: "Mohd Zakir",
-  whatsapp: "919919073622",       // WhatsApp number (country code + number, no +)
+  whatsapp: "919119919420",       // all forms go here: WhatsApp number (country code + number, no +)
   phone2: "+91 91199 19420",      // second number
   phone2Link: "tel:+919119919420",
   phone2Name: "Muhammad Suleiman",
   email: "mohdzakir@zssconsultants.com",
+  email2: "sulemanzakir@zssconsultants.com",
+  email2Link: "mailto:sulemanzakir@zssconsultants.com",
   supportEmail: "support@zssconsultants.com",
   address: "RWW4+3H4, Moti Jheel Colony, Aishbagh, Lucknow, Uttar Pradesh 226004",
   mapQuery: "RWW4+3H4 Moti Jheel Colony Aishbagh Lucknow 226004",
@@ -139,6 +141,7 @@ function renderFooter() {
             <li><i class="ph-light ph-phone"></i> <span><span data-site="phoneName"></span>: <a class="nowrap" data-site-href="phoneLink" data-site="phone"></a></span></li>
             <li><i class="ph-light ph-phone"></i> <span><span data-site="phone2Name"></span>: <a class="nowrap" data-site-href="phone2Link" data-site="phone2"></a></span></li>
             <li><i class="ph-light ph-envelope-simple"></i> <a data-site-href="email" data-site="email"></a></li>
+            <li><i class="ph-light ph-envelope-simple"></i> <a data-site-href="email2Link" data-site="email2"></a></li>
             <li><i class="ph-light ph-map-pin"></i> <span>REGISTERED OFFICE: <span data-site="address"></span></span></li>
           </ul>
           <p class="reg">Udyam Reg. No.: <span class="nowrap">${SITE.udyam}</span><br/>GST No.: <span class="nowrap">${SITE.gst}</span></p>
@@ -209,6 +212,7 @@ function renderSidebar() {
     <p data-site="phone2Name"></p>
     <a data-site-href="phone2Link" data-site="phone2"></a>
     <a data-site-href="email" data-site="email"></a>
+    <a data-site-href="email2Link" data-site="email2"></a>
   </div>`;
 }
 

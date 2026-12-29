@@ -284,7 +284,8 @@ a.type-card:hover { border-color: var(--primary-100); box-shadow: var(--shadow);
 .info-card:hover { border-color: var(--primary-100); }
 .info-card .icon { width: 44px; height: 44px; flex-basis: 44px; font-size: 24px; }
 .info-card h4 { font-size: 16px; margin-bottom: 4px; }
-.info-card p { color: var(--muted); font-size: 15px; }
+.info-card > div:last-child { min-width: 0; }
+.info-card p { color: var(--muted); font-size: 15px; overflow-wrap: anywhere; }
 .info-card a:hover { color: var(--primary); }
 .contact-info .title { font-size: clamp(24px, 2.4vw, 30px); margin-bottom: 22px; }
 
