@@ -4,6 +4,7 @@
     {
       "target": "site",
       "public": ".",
+      "cleanUrls": true,
       "ignore": [
         "**/.*", "**/.*/**", "**/node_modules/**", "**/*.pdf", "**/*.md", "**/*.log", "**/*.rules",
         "**/WhatsApp*", "firebase.json", "admin/**"

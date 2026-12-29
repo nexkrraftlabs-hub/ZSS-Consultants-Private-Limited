@@ -71,7 +71,7 @@ const SERVICES = [...NAV[2].children, ...NAV[3].children];
 
 function currentPage() {
   const f = location.pathname.split("/").pop();
-  return f === "" ? "index.html" : f;
+  return f === "" ? "index.html" : f.endsWith(".html") ? f : f + ".html";
 }
 
 function socialList(cls) {
