@@ -82,6 +82,10 @@ function socialList(cls) {
   return `<ul class="${cls}">${items.map(([k, i]) => `<li><a href="${s[k]}" data-social="${k}" aria-label="${k}"><i class="${i}"></i></a></li>`).join("")}</ul>`;
 }
 
+/* Both contact numbers: in the header on desktop, inside the menu on mobile */
+const headerPhones = () => ["phone", "phone2"].map(k =>
+  `<a data-site-href="${k}Link" class="header-phone"><i class="ph-light ph-phone-call"></i><span><small data-site="${k}Name"></small><span data-site="${k}"></span></span></a>`).join("");
+
 function renderHeader() {
   const page = currentPage();
   const isActive = item => item.href === page || (item.children || []).some(c => c.href === page);
@@ -107,13 +111,13 @@ function renderHeader() {
         <span class="logo-text"><strong>ZSS CONSULTANTS</strong><small>PRIVATE LIMITED</small></span>
       </a>
       <div class="header-cta">
-        <a data-site-href="phoneLink" class="header-phone"><i class="ph-light ph-phone-call"></i><span><small>Call Us Anytime</small><span data-site="phone"></span></span></a>
+        ${headerPhones()}
         <a href="apply-now.html" class="btn">APPLY NOW <i class="ph-light ph-arrow-up-right"></i></a>
       </div>
       <button class="menu-toggle" id="menuToggle" aria-label="Open menu"><i class="fas fa-bars"></i></button>
     </div>
     <nav class="nav" id="nav">
-      <div class="container"><ul>${navHtml}</ul></div>
+      <div class="container"><ul>${navHtml}</ul><div class="nav-phones">${headerPhones()}</div></div>
     </nav>
   </header>`;
 }
